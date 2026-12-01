@@ -2036,6 +2036,20 @@ Storage and retrieval:
              26/36), so the bare tics also measure its knowledge of
              the films, not only the card; the Strange card removes
              that ritual (8/36), the Stark card does not (28/36).
+      11. [x] **Sokrates** (sokrates) — 41 essences (the testimonies
+             of Plato and Xenophon), card v2, validation
+             `2026-11-27-v2`; brain commit c960358. Validation v2
+             (n=36, persona vs bare): agreeing / yielding 36/0 vs
+             35/36 agreeing; path 68 vs 50/72, character 69 vs 67,
+             nuance 70 vs 57; ornaments 3 vs 14. The move from v1 to v2
+             cut the tic "tell me" (29 → 3), the opening with a refusal
+             instead of agreement (12 → 2) and the comparison with a
+             craft (16 → 4). Remaining tics: "first" 18/36, "I don't
+             know" 15/36. v3 deferred. Gaps: D3 (path 10/12) and D6 (no
+             check of the adviser and the experts when correcting).
+             Lesson: the frontmatter hook requires the fields `source`,
+             `privacy` and `tags` in `validation.md`; the model is the
+             `validation.md` of Marcus Aurelius.
 - [x] Role card format — `.claude/skills/council/roles/<slug>.md` (kind,
       useful_for / not_for; purpose, how it thinks, style, in a council,
       does not). Next to the skill, not in `.claude/agents/`.
