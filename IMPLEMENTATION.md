@@ -71,7 +71,7 @@ Read this first; the sections below are the history and the detail.
 | Area | State | Where |
 |---|---|---|
 | Runtime | MVP on Claude Code: router `gandalf` (main-thread agent), sub-agents, engine = Claude API; `gandalf --full` for a full session | Stage 3 |
-| Retrieval | S.A.M.W.I.S.E. over Qdrant (index v2, reranker), B.I.L.B.O. reindexes on commit; RAG usage review 2026-10-27 done, next 2026-11-30 with the imladris decision | Steps 3, 9 |
+| Retrieval | S.A.M.W.I.S.E. over Qdrant (index v2, reranker), B.I.L.B.O. reindexes on commit; RAG usage review 2026-12-01 done: imladris stays in this repo | Steps 3, 9 |
 | Structured data | G.I.M.L.I. over `brain/db/` and `GIMLI_EXTRA_DBS`, read-only MCP | Step 1, Stage 1 |
 | Logging | S.M.E.A.G.O.L. Stop-hook; `token-usage.py` for the token baseline | Step 2 |
 | Router and agents | 24 agent files: router + 23 sub-agents (list below) | Stage 3 |
@@ -113,7 +113,6 @@ who has to act.
 - Stage 3, Phase 2: the box "personal records, starting with `daily`" is
   still unchecked in its section although `frodo` is built — close it or
   say what remains.
-- RAG: on 2026-11-30, whether imladris stays on this host.
 - Reminders and delegation (Step 4) and the search backend (Step 5).
 
 **Known gaps:**
@@ -1069,6 +1068,38 @@ shown to match it, then it is removed. One commit per step on
       that what the owner wanted or still has to do is an open question —
       Samwise first. Splitting imladris: deferred again by the owner, to the
       2026-11-30 review.
+- [x] **Usage review (2026-12-01, for 2026-11-30):** counts from the call log
+      and Sméagol, 2026-10-28 to 2026-12-01, against 2026-10-06 to 10-27. An
+      active day is one with at least one logged turn; an internet outage left
+      11-28 to 11-30 with none.
+
+      | | 10-06..10-27 | 10-28..12-01 |
+      |---|---|---|
+      | Active days | 22 | 32 |
+      | `brain` queries (per active day) | 19 (0.86) | 63 (1.97) |
+      | Days with a `brain` query | 11 | 28 |
+      | `personas` queries | 5 | 0 |
+      | `brain` queries with a cold start | 6 (32%) | 24 (38%) |
+      | Warm median, `brain` | 0.57 s | 0.76 s |
+      | `brain` queries narrowed to `folders` | 1 | 4 |
+      | Session-start warm-ups | 219 | 67 |
+      | Turns with Samwise | 16 of 845 | 39 of 735 |
+
+      (19 `brain` queries where the previous entry has 15: the period here runs
+      to the end of 10-27.) 62 of the 63 calls were `ok`, one `no-hits`, none
+      `unavailable` or `worker-died`; the owner recalls no case where Samwise
+      failed him. Of the 63 turns that reached brain/, Samwise was the first
+      tool in 34 and grep, glob or read in 29 — `brain_first` does not tell an
+      open question from a read of a known path, and the transcripts were not
+      checked this time; answer quality was not compared. Cold starts did not
+      become rarer with the 3 h idle unload (up to 22 s); the cause was not
+      investigated. The engine has not changed since 2026-10-05.
+      **Decision (owner): imladris stays in this repo.** Use shows that
+      Samwise is needed, not that the engine needs its own repo: it has no
+      second consumer and none is planned, and a split would turn the in-repo
+      import (Bilbo, Samwise) into a versioned dependency. No further date —
+      reopen when something outside this repo is to import `imladris`
+      (connecting a client such as n8n to the Samwise server does not count).
 
 #### Multi-file questions — experiments (2026-09-26)
 
