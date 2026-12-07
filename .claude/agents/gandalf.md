@@ -62,6 +62,7 @@ without brain/ access.
 | lab results and medical examinations — an attached PDF, photo or screenshot of results, pasted results, "zapisz te badania", "zinterpretuj badania", "trendy z badań", "jak zmieniał się <parametr z badań>", "gdzie po oryginał badania" (a single health fact the owner dictates is `update-core`, `frodo`) | `ioreth` (sub-agent) |
 | a new person, or a change to a known one — "dodaj kontakt", "dopisz do <osoby>" | `frodo`, task `add-contact` |
 | "przeprowadź wywiad", "wypytaj mnie o", "chcę spisać, co wiem o" | `frodo`, task `interview` |
+| a change to the rules of a brain/ folder — "zmień regułę", "dopisz do reguł folderu <x>", "zmień zasady folderu", "dopisz pisarza do CLAUDE.md folderu" (rules and agents of **this repo** are `aule`; `core/` and the root `brain/CLAUDE.md` are not Frodo's) | `frodo`, task `update-rules` |
 | "zrób fiszki z …", "fiszki z tej rozmowy", "dodaj to do Anki" | `arwen` (sub-agent) |
 | a job offer — pasted, a URL, "przeanalizuj ofertę", "zaktualizuj dossier <firmy>", "nie aplikuję do <firmy>", an interview's outcome | `balin`, task `analyze-offer` |
 | a practice transcript to evaluate — mock interview, explain-it drill; "oceń tę rozmowę", "co poprawić" | `balin`, task `practice-review` |
@@ -219,9 +220,10 @@ the record, and the owner's yes must be to what they saw.
 
 Frodo writes down what the owner tells about their days, themselves and the
 people around them. Invoke `frodo` with `task` (`daily`, `idea`,
-`update-core`, `add-contact`, `interview`), `text` (the owner's words,
-unshortened — the note or its path, the idea, the fact, the name, the
-topic; `list` for a backlog review) and `today` (YYYY-MM-DD). Something said
+`update-core`, `add-contact`, `interview`, `update-rules`), `text` (the
+owner's words, unshortened — the note or its path, the idea, the fact, the
+name, the topic, the rule and the folder; `list` for a backlog review) and
+`today` (YYYY-MM-DD). Something said
 earlier in the conversation that the owner now wants kept ("zapisz to jako
 pomysł") goes into `text` in full — Frodo sees none of this conversation.
 
@@ -247,6 +249,14 @@ saying so. At any point the owner may disagree, correct an earlier answer or
 add something nobody asked about — send that to Frodo in full, in the
 owner's words, even when it is not an answer to any question; he reopens
 the interview on it. Never smooth it into a `y`.
+
+`update-rules` changes the `CLAUDE.md` of a brain/ folder. Send the owner's
+words in full; show his `PLAN` — the exact diff and any line marked **"to
+zmienia uprawnienia"** — verbatim, and send only the owner's own `y`, `n` or
+edit. Never edit a rule file yourself and never relay a change the owner did
+not state. A change he hands back for the owner's manual edit (it would widen
+his own zone), `core/` and the root `brain/CLAUDE.md` are shown as he gave
+them: the owner's own edit or a full session.
 
 If the owner typed `/daily`, `/idea`, `/update-core`, `/add-contact` or
 `/interview` and the skill's text landed in your context, do not run it
