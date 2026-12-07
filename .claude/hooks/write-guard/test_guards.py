@@ -206,6 +206,28 @@ class WriteGuard(unittest.TestCase):
             self.write(os.path.join(BRAIN, no), rum, False, agent="rumil")
         self.write(os.path.join(REPO, "x.md"), rum, False, agent="rumil")
 
+    def test_bombur_meals_and_recipes_only(self):
+        bom = ["bombur", "brain:knowledge/recipes", "brain:current/meals/plans",
+               "brainfile:current/meals/proby.md", "brainfile:current/meals/CLAUDE.md"]
+        for ok in ("knowledge/recipes/_index.md", "knowledge/recipes/owsianka.md",
+                   "knowledge/recipes/owsianka.log.md", "current/meals/plans/2026-12-07.md",
+                   "current/meals/plans/2026-12-07-week.md", "current/meals/proby.md",
+                   "current/meals/CLAUDE.md"):
+            self.write(os.path.join(BRAIN, ok), bom, True, agent="bombur")
+        for no in ("knowledge/recipes/x.py", "knowledge/recipes/photo.jpg", "knowledge/places/x.md",
+                   "current/meals/x.md", "current/meals/proby.md.bak", "current/meals/proby.md/x.md",
+                   "current/meals/CLAUDE.md.bak", "current/CLAUDE.md", "current/daily/x.md",
+                   "current/fitness/plans/2026-12-07.md", "core/health/health.md",
+                   "core/health/eating-sensory-profile.md"):
+            self.write(os.path.join(BRAIN, no), bom, False, agent="bombur")
+        self.write(os.path.join(REPO, "x.md"), bom, False, agent="bombur")
+
+    def test_frodo_not_in_recipes(self):
+        frodo = ["frodo", "brain:knowledge", "!brain:knowledge/personas", "!brain:knowledge/recipes"]
+        self.write(os.path.join(BRAIN, "knowledge/recipes/owsianka.md"), frodo, False, agent="frodo")
+        self.write(os.path.join(BRAIN, "knowledge/recipes/owsianka.log.md"), frodo, False, agent="frodo")
+        self.write(os.path.join(BRAIN, "knowledge/places/x.md"), frodo, True, agent="frodo")
+
     def test_frodo_learning_method_only(self):
         frodo = ["frodo", "brain:current/guitar", "brainfile:current/CLAUDE.md",
                  "brainfile:current/learning/method.md"]
