@@ -19,6 +19,18 @@
 #   !brain:<subfolder>   a folder carved out of the places above — refused even
 #                        though a wider place contains it, e.g.
 #                        brain:knowledge !brain:knowledge/personas
+#   rulefiles            the rule files of brain/ folders: a file named exactly
+#                        `CLAUDE.md` in any folder under BRAIN_PATH, except the
+#                        root `CLAUDE.md` and everything under `core/` (refused
+#                        always, even where `brain:core` allows it). Allowed
+#                        also inside a folder carved out with `!brain:` — the
+#                        carve-out protects content, not rules. An existing
+#                        rule file is changed with `Edit` only: `Write` over it
+#                        is refused (a new folder's file may be created with
+#                        `Write`), and an `Edit` whose new text is shorter than
+#                        the old is refused — rules are appended or superseded,
+#                        not deleted. A tripwire, not a proof: same-length
+#                        replacements pass; the plan's diff and git are the rest.
 #
 # With `--read` before the places, the same check guards reading instead — a
 # `PreToolUse` hook on `Read` / `Grep` / `Glob`: the path read or searched must
@@ -128,6 +140,33 @@ def check_read(event, owner, roots, specs):
     sys.exit(0)
 
 
+def check_rule_file(event, path, project_dir):
+    # A file named CLAUDE.md under BRAIN_PATH, for an agent holding `rulefiles`.
+    # Decides on its own: allowed (exit 0) or refused (exit 2). Outside brain/
+    # it falls through to the ordinary places.
+    brain = brain_path(project_dir)
+    if not inside(path, brain):
+        return
+    parts = os.path.relpath(path, brain).split(os.sep)
+    if len(parts) == 1:
+        refuse(f"{path} is the root rule file of brain/ — not written through an agent")
+    if parts[0] == "core":
+        refuse(f"{path} is a rule file of core/ — those stay manual or in a full session")
+    if ".git" in parts:
+        refuse(f"{path} is inside .git/ — refused")
+    tool = event.get("tool_name")
+    tool_input = event.get("tool_input") or {}
+    if tool == "Write" and os.path.exists(path):
+        refuse(f"{path} exists — change a rule file with Edit, never rewrite it")
+    if tool == "Edit":
+        old, new = tool_input.get("old_string"), tool_input.get("new_string")
+        if not isinstance(old, str) or not isinstance(new, str):
+            refuse("could not read the edit — write refused")
+        if len(new) < len(old):
+            refuse(f"{path}: the new text is shorter than the old — rules are appended or superseded, not deleted")
+    sys.exit(0)
+
+
 def main():
     try:
         event = json.load(sys.stdin)
@@ -145,10 +184,12 @@ def main():
     if caller and caller != owner:
         sys.exit(0)
     project_dir = os.environ.get("CLAUDE_PROJECT_DIR") or event.get("cwd") or os.getcwd()
-    roots = allowed_roots([s for s in specs if not s.startswith(("!", "brainfile:"))], project_dir)
+    rule_mode = "rulefiles" in specs
+    roots = allowed_roots([s for s in specs if s != "rulefiles" and not s.startswith(("!", "brainfile:"))],
+                          project_dir)
     files = allowed_files([s for s in specs if s.startswith("brainfile:")], project_dir)
     carved = allowed_roots([s[1:] for s in specs if s.startswith("!")], project_dir)
-    if not roots and not files:
+    if not roots and not files and not rule_mode:
         refuse("no allowed location configured — refused")
     if read_mode:
         check_read(event, owner, roots + files, specs)
@@ -159,6 +200,8 @@ def main():
     if not os.path.isabs(raw):
         raw = os.path.join(event.get("cwd") or os.getcwd(), raw)
     path = os.path.realpath(raw)
+    if rule_mode and os.path.basename(path) == "CLAUDE.md":
+        check_rule_file(event, path, project_dir)
     if path not in files and not any(path.startswith(root + os.sep) for root in roots):
         refuse(f"{path} is outside the places {owner} may write to ({', '.join(specs)})")
     if any(inside(path, root) for root in carved):

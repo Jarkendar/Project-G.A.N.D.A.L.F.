@@ -262,7 +262,7 @@ Every agent is a Claude Code sub-agent with the narrowest tool list its job allo
 
 | Agent | Acronym | Tasks / modes | Tools and access | Writes |
 |---|---|---|---|---|
-| 🧑‍🌾 **F.R.O.D.O.** | *Filing Records Of Days & Observations* | `daily`, `idea`, `update-core`, `add-contact`, `interview` | Read/Write/Edit · Strava read tools · `fitness_upsert`, `now` · calls Ori | daily notes, backlog, `core/identity/`, contacts, fitness DB, learning method note |
+| 🧑‍🌾 **F.R.O.D.O.** | *Filing Records Of Days & Observations* | `daily`, `idea`, `update-core`, `add-contact`, `interview`, `update-rules` (changes to the `CLAUDE.md` rules of brain/ folders, outside `core/` and the root, on an exact diff) | Read/Write/Edit · Strava read tools · `fitness_upsert`, `now` · calls Ori | daily notes, backlog, `core/identity/`, contacts, fitness DB, learning method note, folder rule files |
 | ⛏️ **B.A.L.I.N.** | *Briefs, Assessments & Lessons for Interviews and Negotiations* | `analyze-offer`, `practice-review`, `english-review` | Read/Write/Edit · `archive_transcripts` · calls Legolas, Ori | offer dossiers, practice records, English reviews, `conversations/` |
 | ⚓ **C.I.R.D.A.N.** | *Concept Investigation, Research, Dossier, Assessment & Next-steps* | `develop-idea`: feasibility, prior art, execution scenario | Read/Write/Edit · calls Legolas, Ori | `knowledge/projects/` |
 | 🥾 **S.T.R.I.D.E.R.** | *Supplies, Trips & Route Inventory, Drafted for Every Road* | `pack`: trip lists, post-trip reviews, item catalogue, packing profiles | Read/Write/Edit · calls Ori | packing records |
