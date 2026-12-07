@@ -74,7 +74,7 @@ Read this first; the sections below are the history and the detail.
 | Retrieval | S.A.M.W.I.S.E. over Qdrant (index v2, reranker), B.I.L.B.O. reindexes on commit; RAG usage review 2026-12-01 done: imladris stays in this repo | Steps 3, 9 |
 | Structured data | G.I.M.L.I. over `brain/db/` and `GIMLI_EXTRA_DBS`, read-only MCP | Step 1, Stage 1 |
 | Logging | S.M.E.A.G.O.L. Stop-hook; `token-usage.py` for the token baseline | Step 2 |
-| Router and agents | 24 agent files: router + 23 sub-agents (list below) | Stage 3 |
+| Router and agents | 25 agent files: router + 24 sub-agents (list below) | Stage 3 |
 | Skills | 21; two of them (`init-brain`, `ingest-conversation`) only in a full session | — |
 | MCP servers | strava, samwise (http), arwen, gimli, ori, frodo, elrond, mirdain, thorin, balin, sync, ioreth | `.mcp.json` |
 | Guards | `write-guard` (per-agent zones, Bash guard, read guard), `faramir-guard` (consent token), `brain-instruction-sync`, `samwise-warmup` | hooks |
@@ -83,7 +83,7 @@ Read this first; the sections below are the history and the detail.
 
 **Agents by group.** Router: gandalf. Questions and reports: gimli, radagast,
 erestor, legolas (samwise is an MCP server, not an agent file). Records:
-frodo, balin, cirdan, strider, arwen. Trainers and teachers: glorfindel,
+frodo, balin, cirdan, strider, arwen, bombur. Trainers and teachers: glorfindel,
 daeron, rumil. Health: ioreth. Finance: thorin, dain, gloin. White Council: beorn, elrond,
 finrod, narvi. Calendar: faramir. Repo and git: aule, ori. Full table with
 tools and write zones: README.md § agents.
@@ -2354,6 +2354,7 @@ names are the owner's call; skill sizes are chars / 4):
 | fitness training — **`glorfindel`** | — (the agent's own instructions: four tasks) | `Read`, `Grep`, `Glob`, `Write`, `now`, samwise, Strava (read) | `gimli`, `legolas`, `ori` | one plan per file |
 | guitar — **`daeron`** | — (the agent's own instructions: four tasks) | `Read`, `Grep`, `Glob`, `Write`, `now`, samwise | `legolas`, `ori` | one plan per file |
 | learning plans — **`rumil`** | — (the agent's own instructions: four tasks) | `Read`, `Grep`, `Glob`, `Write`, `Edit` (the bank only), `now`, samwise | `legolas`, `ori` | one plan per file |
+| meals and recipes — **`bombur`** | — (the agent's own instructions: five tasks) | `Read`, `Grep`, `Glob`, `Write`, `Edit` (recipes, histories), `now`, samwise | `ori` | one plan per file |
 | learning — **`arwen`** | `flashcards` | `Read`, `Grep`, `Glob`, samwise, arwen | — | one approval |
 | travel — **`strider`** | `pack` (read on demand) | `Read`, `Grep`, `Glob`, `Write`, `Edit`, `now` | `ori` | medium |
 | this repo — **`aule`** | — (the rules are `.claude/rules/dev.md`) | `Read`, `Grep`, `Glob`, `Write`, `Edit` inside the repo; `Bash` cut to git, `gh pr`, `rg`, `python3` on repo scripts | — | a plan |
@@ -2938,6 +2939,38 @@ Phases — each ends with a measurement from `token-usage.py`:
   owner's approval); the backlog entry `plan-nauki-i-gitary-sprinty` — mark
   its learning part as done (the owner or `DO ZAPISANIA PRZEZ FRODO`). Rúmil
   and Frodo have to be started anew to load the changes.
+  **`bombur`, the cook, 2026-12-07.** Five tasks in his own file, no skill:
+  `suggest` (what to cook, the protein gap; the only task that asks about the
+  pantry), `week` (the menu after the Sunday retro, a shopping list as text
+  in the answer, macros summed from the recipes), `recipe`, `proba`,
+  `review`. Reads the health records and `eating-sensory-profile.md`, the
+  training plan's nutrition part, the daily log, `knowledge/recipes/` and
+  both histories. Macros are his estimate (`kcal`, `protein_g` per portion,
+  `macros: estimate` in the recipe's frontmatter): no database, no web, no
+  Legolas, no Fitatu (the owner reports weekly averages in words at the
+  retro). Two append-only histories in one entry format (date, what, result,
+  conclusion, next time; shared with the project log planned for Círdan): a
+  sibling `knowledge/recipes/<slug>.log.md` per recipe (the recipe file shows
+  the current version) and the PRIVATE `current/meals/proby.md` of trials
+  outside own recipes too; `suggest`, `week` and `recipe` read both before
+  proposing. Entries come from the daily note (the router offers `proba`
+  after Frodo's `daily`; `frodo.md` unchanged), the weekly `review` and
+  "zapisz, że…". Writes `knowledge/recipes/`, `current/meals/plans/`,
+  `proby.md` and `current/meals/CLAUDE.md` (his first plan, as Rúmil's);
+  after the owner's yes, commit through Ori. The write-guard names the
+  folders and `brainfile:` for the two files; Frodo's hook got
+  `!brain:knowledge/recipes` so that Bombur is the only writer of recipes
+  (the owner: if it gets in the way, back it out). Tested: write-guard cases
+  (`test_guards.py`, 20 tests). **Not tested:** a live run; whether Bilbo's
+  index of the `.log.md` files crowds out recipes in Samwise's results.
+  Out of scope: the shopping list in the calendar (router to Faramir, later),
+  the Círdan project-assistant extension (a separate request). **Open in
+  brain/ (the owner's, Frodo's or Círdan's):** `knowledge/CLAUDE.md` and the
+  recipes' rules still say only the owner writes there; the Writers row and
+  Subfolders list of `current/CLAUDE.md` (`meals/`); merging the backlog
+  items (Bombur, the dinner planner, the recipe book with variants) into one
+  project and correcting the dossier (Foodvisor → Fitatu since 2026-08-01).
+  Bombur and Frodo have to be started anew to load the hooks.
   **`finrod`, the persona builder, 2026-10-21.** Runs the `persona` skill
   from the router, one stage per turn (scope, catalogue, one digest batch,
   card, validation); the stage is read from disk (`status`), so a new session

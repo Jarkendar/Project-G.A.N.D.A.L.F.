@@ -68,6 +68,7 @@ flowchart TD
         Strider["🥾 S.T.R.I.D.E.R.<br/><i>packing</i>"]
         Arwen["🧝 A.R.W.E.N.<br/><i>flashcards</i>"]
         Ioreth["🌿 I.O.R.E.T.H.<br/><i>medical examinations</i>"]
+        Bombur["🍲 B.O.M.B.U.R.<br/><i>meals · recipes</i>"]
     end
 
     subgraph Coaches["🏋️ Trainers and teachers"]
@@ -267,6 +268,7 @@ Every agent is a Claude Code sub-agent with the narrowest tool list its job allo
 | 🥾 **S.T.R.I.D.E.R.** | *Supplies, Trips & Route Inventory, Drafted for Every Road* | `pack`: trip lists, post-trip reviews, item catalogue, packing profiles | Read/Write/Edit · calls Ori | packing records |
 | 🧝 **A.R.W.E.N.** | *Anki Repetition & Web-sync Engine for Notes* | `flashcards`: drafts atomic cards, drops duplicates, adds on approval | Read · Samwise · `arwen` MCP (`list_decks`, `find_notes`, `add_notes`) | the Anki collection (synced to AnkiWeb); private-folder cards only on the owner's yes |
 | 🌿 **I.O.R.E.T.H.** | *Interpretation Of Results, Evolution & Trends in Health* | `import` results from a PDF, photo or text; `interpret` what is out of range, what changes and what to take to a doctor — no diagnoses | Read/Grep/Glob/Write/Edit · `ioreth` MCP · calls Legolas (parameter names only), Ori | `core/health/labs/`, `db/labs.db`; no originals kept |
+| 🍲 **B.O.M.B.U.R.** | *Balanced Orders of Meals, Bites tried & Updated Recipes* | `suggest`, `week` (menu and shopping list after the Sunday retro), `recipe`, `proba`, `review`; macros are his estimate, no database, no web | Read/Grep/Glob/Write/Edit · Samwise · calls Ori | `knowledge/recipes/` (recipes and their histories), `current/meals/` (plans, `proby.md`) |
 
 **Trainers and teachers** — each runs four tasks from his own instructions (plan, retro, adjustment, menu), writes a plan only on the owner's yes to a full plan, and sends calendar events through the router to Faramir.
 
