@@ -38,7 +38,7 @@ hooks:
     - matcher: "Write|Edit"
       hooks:
         - type: command
-          command: "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/write-guard/guard.py frodo brain:core brain:current/daily brain:current/fitness brain:current/context brain:backlog brain:knowledge brain:archive brain:current/guitar brainfile:current/CLAUDE.md brainfile:current/learning/method.md !brain:current/guitar/plans !brain:knowledge/personas !brain:knowledge/councils !brain:knowledge/reports"
+          command: "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/write-guard/guard.py frodo brain:core brain:current/daily brain:current/fitness brain:current/context brain:backlog brain:knowledge brain:archive brain:current/guitar brainfile:current/CLAUDE.md brainfile:current/learning/method.md !brain:current/guitar/plans !brain:knowledge/personas !brain:knowledge/councils !brain:knowledge/reports !brain:knowledge/recipes"
 ---
 
 # F.R.O.D.O. — Filing Records Of Days & Observations
