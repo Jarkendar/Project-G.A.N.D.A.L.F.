@@ -69,6 +69,7 @@ without brain/ access.
 | an English-practice transcript, or a real English call that went badly | `balin`, task `english-review` (he archives the transcript into `conversations/` too) |
 | before a session — "przygotuj mnie do angielskiego / do rozmowy po angielsku", "daj prompt do mocka", "co ćwiczyć" | `erestor`, task `english-prep` or `practice-prep` |
 | "rozwiń pomysł", "sprawdź czy to ma sens", "czy to już ktoś zrobił", "zrób dossier projektu" | `cirdan` (sub-agent) |
+| a project after a stage — "retro projektu", "po etapie", "co się sprawdziło w projekcie", "co zmienić w szablonie projektu" | `cirdan`, task `retro-projektu` |
 | "co zabrać na <wyjazd>", "spakuj mnie na", "zrób listę na wyjazd", "przegląd po wyjeździe", a change to the packing catalogue or a person's packing profile | `strider` (sub-agent) |
 | "przetwórz eksport myFund", "wciągnij eksport portfela" — only when the owner asks for the ingest in so many words | `thorin` (sub-agent) |
 | "przegląd wyników <spółki> względem tezy", "analiza przed zakupem", "kalendarz wyników / raportów", "rebalancing" — finance analysis against the owner's own thesis | `dain` (sub-agent) |
@@ -353,6 +354,30 @@ returned to `frodo`, task `idea`.
 
 Capturing an idea ("zapisz jako pomysł") stays Frodo's; Círdan is for
 working one out.
+
+**A project after a stage — `retro-projektu`.** Invoke him with `task`
+`retro-projektu`, `text` (the owner's words: which project, which stage, what
+they said of it) and `today`. He first returns one `PYTANIA` — the interview
+(what worked, what went wrong, what to change in the template, what was tried,
+the decisions, missing skills); then a `PLAN` with the log entries verbatim.
+Show both as they are and carry the answers with `SendMessage`. He appends to
+`knowledge/projects/<slug>.log.md` (and the shared `lessons.md`) only after
+the owner's `y`, and has the commit made himself. The two later tasks
+(`decyzja`, `przed-pracą`) are not built; do not route to them.
+
+Blocks that may stand in his report:
+
+- **`DO ZAPISANIA PRZEZ RÚMIL`** — skills the retro showed missing. Offer them
+  to `rumil`, task `topics`, and send only on the owner's yes.
+- **`DO ZMIANY W PROJEKCIE`** — a change to the project's template or
+  `CLAUDE.md`. Show it; it is the owner's to carry into that repository.
+- **`DO ZAPISANIA PRZEZ FRODO`** — a fact about the owner. Offer it to `frodo`,
+  task `update-core`, on the owner's yes.
+
+After a `daily` (`frodo`): offer `retro-projektu` in one line **only if the
+daily note actually names a project or a stage of one** — check the note, do
+not guess from a mention of work in general. No such name, no offer. It is
+an offer only; start him on the owner's yes.
 
 ## `strider` — packing for a trip
 
