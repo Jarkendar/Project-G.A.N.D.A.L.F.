@@ -17,10 +17,10 @@ BRAIN = os.path.realpath(os.path.join(REPO, "..", "brain"))
 ENV = dict(os.environ, CLAUDE_PROJECT_DIR=REPO)
 
 
-def run(script, args, event):
+def run(script, args, event, env=None):
     proc = subprocess.run(
         [sys.executable, os.path.join(HERE, script), *args],
-        input=json.dumps(event), capture_output=True, text=True, env=ENV,
+        input=json.dumps(event), capture_output=True, text=True, env=env or ENV,
     )
     return proc.returncode, proc.stderr
 
@@ -316,6 +316,83 @@ class WriteGuard(unittest.TestCase):
         self.read("Glob", {"pattern": "../brain/**/*.md"}, False)
         self.read("Glob", {"pattern": BRAIN + "/**/*.md"}, False)
         self.read("Glob", {"pattern": "*.md", "path": BRAIN}, False)
+
+
+class RuleFiles(unittest.TestCase):
+    """`rulefiles`: CLAUDE.md of brain/ folders, on a throwaway brain/ so that
+    "exists" can be tested. The line is Frodo's, as in frodo.md."""
+
+    FRODO = ["frodo", "brain:core", "brain:current/daily", "brain:backlog", "brain:knowledge",
+             "brain:archive", "brain:current/guitar", "brainfile:current/CLAUDE.md",
+             "!brain:current/guitar/plans", "!brain:knowledge/personas",
+             "!brain:knowledge/recipes", "rulefiles"]
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.project = os.path.realpath(self.tmp.name)
+        os.makedirs(os.path.join(self.project, ".claude"))
+        self.brain = os.path.join(self.project, "brain")
+        with open(os.path.join(self.project, ".claude", "gandalf.env"), "w") as fh:
+            fh.write(f"BRAIN_PATH={self.brain}\n")
+        for rel in ("knowledge/CLAUDE.md", "knowledge/recipes/CLAUDE.md", "core/CLAUDE.md",
+                    "core/health/CLAUDE.md", "CLAUDE.md", "current/CLAUDE.md"):
+            self.make(rel)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def make(self, rel):
+        path = os.path.join(self.brain, rel)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w") as fh:
+            fh.write("rules\n")
+
+    def check(self, rel, tool, allowed, tool_input=None):
+        tin = {"file_path": os.path.join(self.brain, rel)}
+        default = {"content": "x"} if tool == "Write" else {"old_string": "a", "new_string": "ab"}
+        tin.update(tool_input or default)
+        code, err = run("guard.py", self.FRODO, {
+            "agent_type": "frodo", "cwd": self.project, "tool_name": tool, "tool_input": tin,
+        }, env=dict(os.environ, CLAUDE_PROJECT_DIR=self.project))
+        self.assertEqual(code, 0 if allowed else 2, f"{tool} {rel}: {err}")
+
+    def test_edit_that_grows_is_allowed(self):
+        for rel in ("knowledge/CLAUDE.md", "knowledge/recipes/CLAUDE.md", "current/CLAUDE.md"):
+            self.check(rel, "Edit", True)
+        self.check("knowledge/CLAUDE.md", "Edit", True, {"old_string": "abc", "new_string": "abc\nrow"})
+
+    def test_new_rule_files_may_be_written(self):
+        for rel in ("knowledge/projects/CLAUDE.md", "current/learning/CLAUDE.md", "current/meals/CLAUDE.md",
+                    "backlog/CLAUDE.md", "conversations/CLAUDE.md", "archive/CLAUDE.md", "db/CLAUDE.md",
+                    "knowledge/personas/CLAUDE.md", "current/guitar/plans/CLAUDE.md"):
+            self.check(rel, "Write", True)
+
+    def test_write_over_existing_refused(self):
+        for rel in ("knowledge/CLAUDE.md", "knowledge/recipes/CLAUDE.md", "current/CLAUDE.md"):
+            self.check(rel, "Write", False)
+
+    def test_shortening_edit_refused(self):
+        self.check("knowledge/CLAUDE.md", "Edit", False, {"old_string": "abc", "new_string": "ab"})
+        self.check("knowledge/CLAUDE.md", "Edit", False, {"old_string": "abc", "new_string": ""})
+
+    def test_core_and_root_refused(self):
+        for rel in ("core/CLAUDE.md", "core/health/CLAUDE.md", "core/health/labs/CLAUDE.md", "CLAUDE.md"):
+            self.check(rel, "Edit", False)
+            self.check(rel, "Write", False)
+
+    def test_other_files_unchanged(self):
+        self.check("core/identity/profile.md", "Write", True)
+        self.check("knowledge/CLAUDE.md.bak", "Write", False)
+        self.check("knowledge/recipes/x.md", "Write", False)
+        self.check("db/x.md", "Write", False)
+
+    def test_other_agents_untouched(self):
+        # A guard line without `rulefiles` behaves as before.
+        code, err = run("guard.py", ["rumil", "brainfile:current/learning/CLAUDE.md"], {
+            "agent_type": "rumil", "cwd": self.project, "tool_name": "Write",
+            "tool_input": {"file_path": os.path.join(self.brain, "current/learning/CLAUDE.md"), "content": "x"},
+        }, env=dict(os.environ, CLAUDE_PROJECT_DIR=self.project))
+        self.assertEqual(code, 0, err)
 
 
 if __name__ == "__main__":
