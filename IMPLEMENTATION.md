@@ -2348,7 +2348,7 @@ names are the owner's call; skill sizes are chars / 4):
 | personal records (`core/`, `current/`, `backlog/`) — **`frodo`** | `daily` (8.7 k), `update-core`, `add-contact`, `idea`, `interview` — ~18.5 k together; task `update-rules` (his own instructions) | `Read`, `Grep`, `Glob`, `Write`, `Edit`, Strava | `ori` | heavy |
 | career & practice — **`balin`** | `analyze-offer`, `practice-review`, `english-review` (read on demand) | `Read`, `Grep`, `Glob`, `Write`, `Edit`, `now`, `archive_transcripts` | `legolas`, `ori` | medium |
 | practice briefings — **`erestor`** | `english-prep`, `practice-prep` (read on demand) | `Read`, `Grep`, `Glob` | — | a `NEED:` line at most |
-| projects — **`cirdan`** | `develop-idea` (read on demand) | `Read`, `Grep`, `Glob`, `Write`, `Edit`, `now` | `legolas`, `ori` | medium |
+| projects — **`cirdan`** | `develop-idea` (read on demand); task `retro-projektu` (his own instructions) | `Read`, `Grep`, `Glob`, `Write`, `Edit`, `now` | `legolas`, `ori` | medium |
 | finance — **`thorin`** | `ingest-finance` (read on demand; on the owner's explicit word only) | `Read`, `Grep`, `Glob`, `Write`, `Edit`, `now`, `read_export`, `archive_export` | `gloin`, `ori` | one plan |
 | finance analyses — **`dain`** | — (the agent's own instructions: four tasks) | `Read`, `Grep`, `Glob`, `Write`, `Edit`, `now` | `gloin`, `legolas`, `ori` | one plan per file |
 | fitness training — **`glorfindel`** | — (the agent's own instructions: four tasks) | `Read`, `Grep`, `Glob`, `Write`, `now`, samwise, Strava (read) | `gimli`, `legolas`, `ori` | one plan per file |
@@ -2971,6 +2971,34 @@ Phases — each ends with a measurement from `token-usage.py`:
   items (Bombur, the dinner planner, the recipe book with variants) into one
   project and correcting the dossier (Foodvisor → Fitatu since 2026-08-01).
   Bombur and Frodo have to be started anew to load the hooks.
+  **`cirdan` as the project assistant, `retro-projektu`, 2026-12-07.** No new
+  agent: one new task in his own file. After a project's stage he interviews
+  the owner (what worked, what went wrong, what to change in the template or
+  `CLAUDE.md`, what was tried, decisions with alternatives, missing skills)
+  and composes entries shown verbatim in a `PLAN`; on the owner's yes he
+  appends them to `knowledge/projects/<slug>.log.md` (`type: project-log`,
+  `privacy: private`; the dossier stays stable) and, for a lesson that holds
+  across projects, to one shared `knowledge/projects/lessons.md`. Entry
+  format shared with Bombur's histories (`## date — decyzja|eksperyment:`,
+  Wynik, Wniosek, Następnym razem; a decision also Alternatywy and Wrócić do
+  tego); append-only. The owner keeps no diary by hand. Skill gaps go out as
+  `DO ZAPISANIA PRZEZ RÚMIL` (the router offers `topics`; Círdan does not
+  write `current/learning/`), template changes as `DO ZMIANY W PROJEKCIE`
+  (text only). After a Frodo `daily` the router offers `retro-projektu` only
+  when the note names a project or stage. The write-guard needed no change
+  (`brain:knowledge/projects` already covers logs and `lessons.md`; it cannot
+  tell a log from a page of the owner's, so that line is drawn in the
+  instructions); `test_guards.py` got the Círdan case (28 tests together
+  with Frodo's `update-rules` ones).
+  **Not built:** `decyzja` (log one decision on the spot) and `przed-pracą`
+  ("did I already try this?"), both after the Planszówki pilot; collecting
+  entries before a merge (a PR-template point). **Not tested:** a live run;
+  that Bilbo indexes a log with the per-file privacy of its frontmatter.
+  **Open in brain/:** `knowledge/projects/CLAUDE.md` says the dossier is
+  written by `develop-idea` only — to add the logs and `lessons.md` (Círdan,
+  `retro-projektu`, append-only), now a job for Frodo's `update-rules`, one of
+  the three first uses; the backlog item
+  `asystent-projektu-decyzje-i-eksperymenty` to mark as built.
   **`frodo`, `update-rules`, the writer of folder rules, 2026-12-07.** The
   `CLAUDE.md` rule files of brain/ folders had no sanctioned writer, and the
   owner does not edit brain/ by hand. No new agent and no per-agent

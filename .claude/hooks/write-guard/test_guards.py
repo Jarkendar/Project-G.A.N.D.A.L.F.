@@ -206,6 +206,17 @@ class WriteGuard(unittest.TestCase):
             self.write(os.path.join(BRAIN, no), rum, False, agent="rumil")
         self.write(os.path.join(REPO, "x.md"), rum, False, agent="rumil")
 
+    def test_cirdan_projects_and_logs(self):
+        cir = ["cirdan", "brain:knowledge/projects", "brain:backlog/projects"]
+        for ok in ("knowledge/projects/x.md", "knowledge/projects/x.log.md",
+                   "knowledge/projects/lessons.md", "backlog/projects/x.md"):
+            self.write(os.path.join(BRAIN, ok), cir, True, agent="cirdan")
+        for no in ("knowledge/projects/x.py", "knowledge/finance/x.md", "knowledge/recipes/x.log.md",
+                   "current/learning/topics.md", "current/daily/x.md", "core/identity/profile.md",
+                   "backlog/other.md", "backlog/x.md"):
+            self.write(os.path.join(BRAIN, no), cir, False, agent="cirdan")
+        self.write(os.path.join(REPO, "x.md"), cir, False, agent="cirdan")
+
     def test_bombur_meals_and_recipes_only(self):
         bom = ["bombur", "brain:knowledge/recipes", "brain:current/meals/plans",
                "brainfile:current/meals/proby.md", "brainfile:current/meals/CLAUDE.md"]
