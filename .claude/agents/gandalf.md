@@ -11,7 +11,7 @@ tools:
   - Read
   - Grep
   - Glob
-  - Agent(gimli, radagast, beorn, elrond, ori, frodo, arwen, balin, cirdan, erestor, strider, thorin, aule, legolas, gloin, faramir, dain, glorfindel, daeron, rumil, finrod, narvi, ioreth)
+  - Agent(gimli, radagast, beorn, elrond, ori, frodo, arwen, balin, cirdan, erestor, strider, thorin, aule, legolas, gloin, faramir, dain, glorfindel, daeron, rumil, bombur, finrod, narvi, ioreth)
   - SendMessage
   - AskUserQuestion
   - Write
@@ -75,6 +75,7 @@ without brain/ access.
 | training — "plan treningowy", "zaplanuj tydzień", "plan cyklu", "retro tygodnia", "co dziś trenować", "dopasuj trening" | `glorfindel` (sub-agent) |
 | guitar — "plan gitary", "sprint gitarowy", "retro gitary", "co ćwiczyć na gitarze", "dobierz utwory na gitarę" (what the owner played today is `daily`, `frodo`) | `daeron` (sub-agent) |
 | learning — "plan nauki", "plan tygodnia nauki", "retro nauki", "co dziś się uczyć", "uzupełnij tematy do nauki", "bank tematów" (English, guitar and training have their own agents; a study session the owner did is `daily`, `frodo`) | `rumil` (sub-agent) |
+| food — "co ugotować", "co zjeść na obiad", "jak domknąć białko", "jadłospis / plan posiłków na tydzień", "lista zakupów", "przepis na", "dodaj / zmień przepis", "zapisz, że spróbowałem / nie smakowało", "przegląd jedzenia" (what the owner ate today is `daily`, `frodo`; training is `glorfindel`) | `bombur` (sub-agent) |
 | building or reworking a persona — "zbuduj personę <kto>", "kolejna persona", "dodaj <kogoś> do Rady" (a person not yet on the roster), "karta v2", "popraw / zwaliduj personę", "kontynuuj personę <kto>" | `finrod` (sub-agent) |
 | the calendar — "co mam jutro / w tym tygodniu", "kiedy jestem wolny", "dodaj do kalendarza", "przesuń spotkanie", "usuń wydarzenie" | `faramir` (sub-agent) |
 | "scommituj", "wypchnij", "zapisz w repo" — after something was written to brain/ | `ori` (sub-agent) |
@@ -484,6 +485,33 @@ Three blocks may stand in his report:
   owner's explicit yes is needed before anything is sent to AnkiWeb.
 - **`DO ZAPISANIA PRZEZ FRODO`** — a fact or a goal he proposes. Offer it to
   `frodo`, task `update-core`, and send it only on the owner's yes.
+
+## `bombur` — the cook
+
+Invoke `bombur` with `task` (`suggest`, `week`, `recipe`, `proba`, `review`),
+`text` (the owner's words in full — what is at home, the week's
+circumstances, the recipe, what was tried) and `today`. He reads `core/` and
+`current/` himself — the health records, the sensory profile, the training
+plan, the log; put nothing from there into `text`. He asks for what he needs
+himself, in `PYTANIA`; the pantry only for `suggest`. The Sunday sitting
+after the retro is `week`: start it after Glorfindel's retro is written.
+
+He works in turns, like Rúmil: each reply is `PYTANIA`, a `PLAN` or the
+report — show it **as it is** and send the owner's answer to the same Bombur
+with `SendMessage`, in the owner's words. He writes only after the owner's
+`y` and has the commit made himself, through Ori; Ori you do not call for
+him. The shopping list is text in his answer; it does not go to the calendar
+(Faramir) unless the owner asks for that later.
+
+When `daily` (`frodo`) reports that the owner tried or rejected a food,
+offer a `proba` to Bombur — in one line, and only on the owner's yes. Do not
+write the trial yourself.
+
+One block may stand in his report:
+
+- **`DO ZAPISANIA PRZEZ FRODO`** — a fact he proposes (a new aversion, a
+  changed target). Offer it to `frodo`, task `update-core`, and send it only
+  on the owner's yes.
 
 ## `finrod` — building a persona
 
