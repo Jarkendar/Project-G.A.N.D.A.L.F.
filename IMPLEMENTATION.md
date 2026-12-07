@@ -2345,7 +2345,7 @@ names are the owner's call; skill sizes are chars / 4):
 |---|---|---|---|---|
 | questions | — | the router with `gimli`, `radagast`, samwise | — | — |
 | council | `council` (1.8 k, preloaded in the router) | `beorn` × N | — | in the router |
-| personal records (`core/`, `current/`, `backlog/`) — **`frodo`** | `daily` (8.7 k), `update-core`, `add-contact`, `idea`, `interview` — ~18.5 k together | `Read`, `Grep`, `Glob`, `Write`, `Edit`, Strava | `ori` | heavy |
+| personal records (`core/`, `current/`, `backlog/`) — **`frodo`** | `daily` (8.7 k), `update-core`, `add-contact`, `idea`, `interview` — ~18.5 k together; task `update-rules` (his own instructions) | `Read`, `Grep`, `Glob`, `Write`, `Edit`, Strava | `ori` | heavy |
 | career & practice — **`balin`** | `analyze-offer`, `practice-review`, `english-review` (read on demand) | `Read`, `Grep`, `Glob`, `Write`, `Edit`, `now`, `archive_transcripts` | `legolas`, `ori` | medium |
 | practice briefings — **`erestor`** | `english-prep`, `practice-prep` (read on demand) | `Read`, `Grep`, `Glob` | — | a `NEED:` line at most |
 | projects — **`cirdan`** | `develop-idea` (read on demand) | `Read`, `Grep`, `Glob`, `Write`, `Edit`, `now` | `legolas`, `ori` | medium |
@@ -2971,6 +2971,38 @@ Phases — each ends with a measurement from `token-usage.py`:
   items (Bombur, the dinner planner, the recipe book with variants) into one
   project and correcting the dossier (Foodvisor → Fitatu since 2026-08-01).
   Bombur and Frodo have to be started anew to load the hooks.
+  **`frodo`, `update-rules`, the writer of folder rules, 2026-12-07.** The
+  `CLAUDE.md` rule files of brain/ folders had no sanctioned writer, and the
+  owner does not edit brain/ by hand. No new agent and no per-agent
+  self-edit: one new task of Frodo's, in his own file. Every change is a
+  `PLAN` with the exact diff (old and new text) and the owner's `y`; a change
+  that widens a writer's zone or lowers a privacy level is flagged **"to
+  zmienia uprawnienia"**; rules are never deleted (appended, or the old line
+  marked superseded; history in git); a change that would widen Frodo's own
+  zone is not made by him but handed back for the owner's manual edit; the
+  commit goes through Ori. Scope: every folder's `CLAUDE.md` except `core/`
+  and the root `brain/CLAUDE.md`, which stay manual or in a full session.
+  Write-guard: a new place `rulefiles` — a file named `CLAUDE.md` anywhere
+  under brain/ (allowed also inside a carved-out folder, since carve-outs
+  protect content), refused under `core/` (even though Frodo's `brain:core`
+  allowed it before) and at the root; an existing file only with `Edit`
+  (`Write` over it refused; creating a new folder's file with `Write` is
+  fine); an `Edit` whose new text is shorter than the old is refused — a
+  tripwire, not a proof (a same-length replacement passes; the plan's diff
+  and git are the rest). Only Frodo's line has it; Rúmil's and Bombur's
+  `brainfile:` entries for their own `CLAUDE.md` are unchanged, so those two
+  can still rewrite theirs. `brain-instruction-sync` needed no change: it
+  injects the rule chain at the first `Read` / `Edit` / `Glob` / `Grep` in a
+  session, so a changed rule reaches a new session. The bootstrap copies in
+  `.claude/brain-skeleton/` cover only some folders and are not touched; Frodo
+  reports whether a copy exists and that it was left as it was. Tested:
+  `test_guards.py` (27 tests, the rule-file cases on a throwaway brain/).
+  **Not tested:** a live run. **First uses, after merge (owner's words, one
+  run each):** `knowledge/CLAUDE.md` (Writers row for Bombur),
+  `knowledge/recipes/CLAUDE.md` (writers and the `<slug>.log.md` history
+  rules), `knowledge/projects/CLAUDE.md` (project logs and `lessons.md`,
+  written by Círdan's `retro-projektu`) — each shows its diff and each widens
+  a writer, so each is flagged. Frodo has to be started anew to load the hook.
   **`finrod`, the persona builder, 2026-10-21.** Runs the `persona` skill
   from the router, one stage per turn (scope, catalogue, one digest batch,
   card, validation); the stage is read from disk (`status`), so a new session
