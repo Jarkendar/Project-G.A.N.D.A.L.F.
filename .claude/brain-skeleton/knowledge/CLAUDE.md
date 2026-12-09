@@ -15,6 +15,7 @@ Exception: files with `privacy: private` in frontmatter are treated as PRIVATE.
 | User (manual) | ✅ | Preferred — manual curation is highest quality |
 | T.R.E.E.B.E.A.R.D. | ✅ | Moving processed inbox items here after review |
 | n8n trusted flows | ✅ | Only flows explicitly listed in their own config |
+| B.O.M.B.U.R. | ✅ | Only in `recipes/` — recipes and their histories `<slug>.log.md`; the logs are append-only |
 | S.A.M.W.I.S.E. | ❌ | Read-only |
 | Other agents | ❌ | Read-only |
 
