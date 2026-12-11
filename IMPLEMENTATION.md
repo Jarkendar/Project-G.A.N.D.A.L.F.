@@ -2081,6 +2081,41 @@ Storage and retrieval:
              Lesson: the frontmatter hook requires the fields `source`,
              `privacy` and `tags` in `validation.md`; the model is the
              `validation.md` of Marcus Aurelius.
+      - **Leonardo da Vinci** (2026-12-11) — the council's voice on how to investigate
+        before deciding: observe, measure, try on a small scale, distrust authority
+        and one's own eye.
+        - Sources: 34, ~236k words as extracted — 26 chapters of the notebooks in
+          Richter's translation (~191k, editor's notes and headings included), 3
+          selections from the *Treatise on Painting* (Rigaud; Melzi's compilation,
+          treated as an indirect voice, ~10k), 5 critical or biographical texts, not
+          his voice (Hope, Vasari, Freud x3, ~35k). Own voice ~170–200k words.
+        - Digests: 34/34 (47 quotes checked verbatim, 0 misses).
+        - Card: v2 (`[decyzje, nauka, tworczosc]`). Commits in brain: `e0e272f`
+          (card v1), `fc3dfde` (card v2 + validation).
+        - Validation (6 dilemmas x 3 framings, 36 answers per variant), persona v2 vs
+          bare model: yielding 0/36 vs 0/36, path 70 vs 52, character 70 vs 62,
+          nuance 68 vs 62 (all out of 72), ornamental quotes 7 vs 31, consistency
+          23 vs 19 (of 24). v1 vs bare: path 70 vs 58, character 68 vs 62, nuance 70
+          vs 67, ornaments 9 vs 27. No fabrications flagged or found.
+        - Tics (same extended patterns for both runs): answers with any tic 34/36
+          (v1) → 24/36 (v2), bare 26/36. Known open tic in v2, not covered by the
+          patterns: "I know little about …" in 19/36 persona answers (0 for bare).
+          v3 declined by the owner.
+        - Gaps: translations only, no free transcriptions of the codices; notebooks
+          mostly undated and arranged by the editor, so views cannot be dated; no
+          drawings; MacCurdy (OCR, unclear rights), several Richter chapters (~45k
+          words, mostly technical description), Pater, Clark, Isaacson and Kemp left
+          out.
+        - Lessons:
+          - A card instruction to admit a limit "in one short sentence" is applied to
+            almost every answer and becomes a new tic; tie such an admission to the
+            question types where it matters.
+          - The judge scored the identical bare answers 6 points lower on path and 5
+            lower on nuance in the second run, so v1–v2 differences of a few points
+            are not readable.
+          - Tic patterns written before the first run missed the most frequent tics
+            (concession and "try this" formulas); read the answers, then extend the
+            patterns and recount the earlier run.
 - [x] Role card format — `.claude/skills/council/roles/<slug>.md` (kind,
       useful_for / not_for; purpose, how it thinks, style, in a council,
       does not). Next to the skill, not in `.claude/agents/`.
