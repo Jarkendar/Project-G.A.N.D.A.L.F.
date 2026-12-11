@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # fetch.py gives every catalog row a `file` (the digest's file name) that
-# assemble.py requires. Run: python3 .claude/scripts/personas/test_fetch.py
+# assemble.py requires, and turns bilara segment JSON into paragraphs.
+# Run: python3 .claude/scripts/personas/test_fetch.py
 # No network and no brain/: download, the cache and the source list are stand-ins.
 
 import json
@@ -12,6 +13,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fetch  # noqa: E402
+from common import missing_quotes  # noqa: E402
 
 PARENT_TEXT = "MEMO ONE\nfirst body\nMEMO TWO\nsecond body\n"
 
@@ -45,6 +47,37 @@ class FileField(unittest.TestCase):
         ])
         self.assertEqual(rows["m1"]["file"], "m1.md")
         self.assertEqual(rows["m2"]["file"], "two.md")
+
+
+class Bilara(unittest.TestCase):
+    SEGMENTS = {
+        "mn1:0.1": "Middle Discourses 1 ", "mn1:0.2": "The Root of All Things ",
+        "mn1:1.1": "So I have heard. ", "mn1:1.2": "", "mn1:1.3": "At one time ",
+        "mn1:51-74.1": "A ranged paragraph. ",
+        "dhp1:1": "Intention shapes experiences; ", "dhp1:2": "intention comes first. ",
+    }
+
+    def extract(self, content, ext="txt"):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / f"a.{ext}"
+            path.write_text(content)
+            return fetch.extract(path, ext)
+
+    def test_segments_become_paragraphs(self):
+        self.assertEqual(self.extract(json.dumps(self.SEGMENTS, indent=2)),
+                         "Middle Discourses 1 The Root of All Things\n\n"
+                         "So I have heard. At one time\n\n"
+                         "A ranged paragraph.\n\n"
+                         "Intention shapes experiences; intention comes first.\n")
+
+    def test_quote_across_segments_is_found(self):
+        text = self.extract(json.dumps(self.SEGMENTS))
+        self.assertEqual(missing_quotes("> Intention shapes experiences; intention comes first.\n", text),
+                         (1, []))
+
+    def test_other_sources_unchanged(self):
+        for content in ('{"a": "b"}', '{"mn1:1.1": 3}', '["mn1:1.1"]', "{}", "plain\ntext\n"):
+            self.assertEqual(self.extract(content), content)
 
 
 if __name__ == "__main__":
