@@ -42,6 +42,7 @@ Usage: fetch.py <persona> [--sources FILE] [--only id,...] [--refetch]
 import argparse
 import hashlib
 import html
+import itertools
 import json
 import re
 import subprocess
@@ -104,8 +105,10 @@ def html_to_text(raw: bytes) -> str:
 
 def bilara_to_text(text: str) -> str | None:
     """Prose from a bilara segment file ({segment id: sentence}), or None when
-    `text` is anything else. Segments whose ids differ only in the last number
-    make one paragraph; ids without a dot (verse lines) group by text id."""
+    `text` is anything else. Consecutive segments whose ids differ only in the
+    last number make one paragraph; ids without a dot (verse lines) group by
+    text id. File order is kept: a nested id (3.14.7.1 between 3.14.7 and
+    3.14.8) splits the paragraph around it."""
     try:
         data = json.loads(text)
     except json.JSONDecodeError:
@@ -113,12 +116,13 @@ def bilara_to_text(text: str) -> str | None:
     if not isinstance(data, dict) or not data or not all(
             SEGMENT_ID.fullmatch(k) and isinstance(v, str) for k, v in data.items()):
         return None
-    paragraphs = {}
-    for key, value in data.items():
-        if value.strip():
-            uid, _, number = key.partition(":")
-            paragraphs.setdefault((uid, number.rpartition(".")[0]), []).append(value.strip())
-    return "\n\n".join(" ".join(p) for p in paragraphs.values()) + "\n"
+    def paragraph(segment):
+        uid, _, number = segment[0].partition(":")
+        return uid, number.rpartition(".")[0]
+
+    kept = ((key, value.strip()) for key, value in data.items() if value.strip())
+    return "\n\n".join(" ".join(v for _, v in group)
+                       for _, group in itertools.groupby(kept, paragraph)) + "\n"
 
 
 def download(url: str) -> tuple[bytes, str]:

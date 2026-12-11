@@ -75,6 +75,14 @@ class Bilara(unittest.TestCase):
         self.assertEqual(missing_quotes("> Intention shapes experiences; intention comes first.\n", text),
                          (1, []))
 
+    def test_nested_ids_keep_file_order(self):
+        text = self.extract(json.dumps({
+            "kd17:3.14.1": "He asked: ", "kd17:3.14.7": "first, ",
+            "kd17:3.14.7.1": "second, ", "kd17:3.14.8": "and last.",
+        }))
+        self.assertEqual(text, "He asked: first,\n\nsecond,\n\nand last.\n")
+        self.assertEqual(missing_quotes("> first, second, and last.\n", text), (1, []))
+
     def test_other_sources_unchanged(self):
         for content in ('{"a": "b"}', '{"mn1:1.1": 3}', '["mn1:1.1"]', "{}", "plain\ntext\n"):
             self.assertEqual(self.extract(content), content)
