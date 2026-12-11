@@ -16,8 +16,9 @@ later; `file`, the digest's file name, defaults to `<id>.md`). For each source t
 `originals/<id>.<ext>` (skipped when present, unless --refetch), extracts
 plain text into `text/<id>.txt` (PDF: `pdftotext -layout`, or reading
 order with `"layout": false` for multi-column scans, or OCR with `"ocr":
-true` for scans without a text layer; HTML: tags dropped, layout kept),
-and records sha256 and word count. --wayback looks
+true` for scans without a text layer; HTML: tags dropped, layout kept;
+bilara segment JSON, as in SuttaCentral's `bilara-data`: the segments joined
+into paragraphs, ids dropped), and records sha256 and word count. --wayback looks
 up an existing Wayback Machine snapshot; it never asks the archive to save
 a page (Save Page Now is an outbound write — only with the owner's yes, by
 hand). --table prints rows for the persona's sources.md.
@@ -56,6 +57,8 @@ from common import cache_dir, persona_dir
 USER_AGENT = "Mozilla/5.0 (X11; Linux aarch64) gandalf-persona-fetch/1.0"
 BLOCK_TAGS = {"p", "br", "div", "li", "tr", "h1", "h2", "h3", "h4", "h5", "h6",
               "pre", "title", "table", "blockquote", "hr"}
+# A bilara segment id: "mn1:3.2", "mn1:51-74.1", "dhp1:1".
+SEGMENT_ID = re.compile(r"[a-z][a-z0-9.-]*:\d[0-9a-z.-]*")
 
 
 class _Text(HTMLParser):
@@ -97,6 +100,25 @@ def html_to_text(raw: bytes) -> str:
     parser.feed(decode(raw))
     text = html.unescape("".join(parser.out))
     return re.sub(r"\n{3,}", "\n\n", text)
+
+
+def bilara_to_text(text: str) -> str | None:
+    """Prose from a bilara segment file ({segment id: sentence}), or None when
+    `text` is anything else. Segments whose ids differ only in the last number
+    make one paragraph; ids without a dot (verse lines) group by text id."""
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError:
+        return None
+    if not isinstance(data, dict) or not data or not all(
+            SEGMENT_ID.fullmatch(k) and isinstance(v, str) for k, v in data.items()):
+        return None
+    paragraphs = {}
+    for key, value in data.items():
+        if value.strip():
+            uid, _, number = key.partition(":")
+            paragraphs.setdefault((uid, number.rpartition(".")[0]), []).append(value.strip())
+    return "\n\n".join(" ".join(p) for p in paragraphs.values()) + "\n"
 
 
 def download(url: str) -> tuple[bytes, str]:
@@ -145,7 +167,11 @@ def extract(path, ext: str, layout: bool = True, ocr: bool = False) -> str:
         return subprocess.run(["pdftotext", *(["-layout"] if layout else []), str(path), "-"],
                               capture_output=True, text=True, check=True).stdout
     raw = path.read_bytes()
-    return html_to_text(raw) if ext == "html" else decode(raw)
+    if ext == "html":
+        return html_to_text(raw)
+    text = decode(raw)
+    prose = bilara_to_text(text)
+    return text if prose is None else prose
 
 
 def wayback_snapshot(url: str) -> str:
