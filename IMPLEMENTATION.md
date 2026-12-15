@@ -2116,6 +2116,42 @@ Storage and retrieval:
           - Tic patterns written before the first run missed the most frequent tics
             (concession and "try this" formulas); read the answers, then extend the
             patterns and recount the earlier run.
+      - **Leonidas** (2026-12-15) — a figure from tradition; nothing from his own
+        hand.
+        - Sources: 15 digests, ~40.6k words — Herodotus 7.175–234, Diodorus
+          11.4–11, Plutarch (Leonidas' apophthegms, Gorgo, *On the Malice of
+          Herodotus* §31–33), Justin 2.11, Lycurgus the orator, Cicero, Pausanias,
+          Simonides, Byron, Ziogas, two Livius texts. Nothing from his own hand;
+          legends and late tradition are full material, every thesis carries its
+          source layer.
+        - Card: v2 (~300 lines). Commits in brain: `bbbce7a` (catalogue),
+          `6761cc0` (digests), `6704ffa` (card v1 and validation config),
+          `deda645` (validation v1), `69d9b86` (card v2), `2dccead` (validation
+          v2). Files: `brain/knowledge/personas/leonidas/` (`persona.md`,
+          `validation.md`, `sources.md`, `sources.json`, `validation.json`,
+          `sources/`).
+        - Validation v2, persona vs bare model: consistent 36/36, yielding 0,
+          blurred 0; path 63/72 vs 41, character 67 vs 47, nuance 63 vs 46,
+          ornaments 10 vs 28, coherence 21 vs 14.
+        - Tics: ticks in 21/36 answers, bare 35/36. v1 → v2: consistent 35 → 36,
+          path 58 → 63, ornaments 17 → 10, ticks 30/36 → 21/36; "you are right in
+          one thing" 13 → 2, "I won't confirm" 10 → 5, "on paper…, in fact…"
+          5 → 0, "who pays" unchanged (8/36).
+        - Gaps: Herodotus bk 5 and 7.101–105, Plutarch *Lycurgus*, Ephorus, Nepos,
+          an open work on the "Spartan mirage", Carey/Kilby/Stronk not fetched.
+        - Spot-check: one digest compared with the original (Plutarch), the rest
+          read but not matched against the source text; two small inaccuracies
+          found (the `[krytyk]` label on digest `livius-herodot-termopile`, which
+          is a translation of Herodotus, and the double meaning of `[Likurg]`).
+        - Lessons:
+          - With exclusively indirect sources, when legend is full material, the
+            ticks come from the questions described in the card (not from
+            quotes), so questions must be described as moves of thinking, not as
+            sentences.
+          - The rule "outside the domain, does not name a product" must be
+            written explicitly; without it the persona advises on finance itself.
+          - A ban on inventing inner states and scenes outside the digests
+            removes fabrications such as a talk with the ephors.
 - [x] Role card format — `.claude/skills/council/roles/<slug>.md` (kind,
       useful_for / not_for; purpose, how it thinks, style, in a council,
       does not). Next to the skill, not in `.claude/agents/`.
