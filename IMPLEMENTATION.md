@@ -2152,6 +2152,23 @@ Storage and retrieval:
             written explicitly; without it the persona advises on finance itself.
           - A ban on inventing inner states and scenes outside the digests
             removes fabrications such as a talk with the ephors.
+      - **Ed Catmull** (`ed-catmull`, 2026-12-16)
+        - Sources: 39 digests (2007–2026; 29 own-voice, 10 critical), ~187k words
+          of extracted text.
+        - Card: v2 (commit in brain: `c5979ad`).
+        - Validation 2026-12-16, persona v1 / v2 / bare model (scored in the v2
+          run): path 71/70/60, character 72/70/64, nuance 70/70/62 (all out of
+          72), ornaments 2/1/22, consistency 24/23/21 (of 24), yielding 0.
+        - Tics: answers with a tic 31/12/36 of 36 (full tic list; v1 was 21/36 on
+          the original list). The D6 expectation and the tic list changed between
+          runs.
+        - Gaps: HBR essays paywalled, Turing lecture without transcript, no full
+          deposition.
+        - Lessons:
+          - The judge missed invented repentance on a conflict-of-interest
+            dilemma, so read those answers by hand.
+          - Fast Company answers 403 (Internet Archive copies used).
+          - One catalogued "excerpt" was an editor's column, so check bylines.
 - [x] Role card format — `.claude/skills/council/roles/<slug>.md` (kind,
       useful_for / not_for; purpose, how it thinks, style, in a council,
       does not). Next to the skill, not in `.claude/agents/`.
