@@ -2169,6 +2169,35 @@ Storage and retrieval:
             dilemma, so read those answers by hand.
           - Fast Company answers 403 (Internet Archive copies used).
           - One catalogued "excerpt" was an editor's column, so check bylines.
+      - **Herminia Ibarra** (`herminia-ibarra`, 2026-12-17)
+        - Sources: 14, ~42k words of raw text (with interviewers' questions and
+          page navigation), 2002–2026: 5 essays (2 co-authored, 1 excerpt only),
+          7 interviews and podcast transcripts, 1 critical review
+          (strategy+business).
+        - Digests: 14/14 (Narvi), 16 quotes, 0 missing.
+        - Card: v2. Commits in brain: `e662a4a` (catalogue), `fcaff09` (digests),
+          `8d96bd4` (card v1), `bff3dc5` and `6adfc90` (validation v1), `f0d2ec8`
+          (card v2), `909b391` (validation v2).
+        - Validation (persona vs bare model): v1 path 61 vs 45, character 62 vs 45,
+          nuance 66 vs 53, yielding 0 vs 0, ornaments 4 vs 10, tics 15/36 vs 21/36.
+          v2 path 67 vs 44, character 65 vs 44, nuance 71 vs 52, yielding 0 vs 1,
+          ornaments 1 vs 15, tics 14/36 vs 21/36.
+        - Tics: in v2 the tic "kolejność" fell from 9/36 to 1/36, and D6 stopped
+          drifting into financial advice. Left after v2: a fixed refusal formula
+          ("Nie potwierdzę"), a refrain of the teaching anecdote in D3, tics
+          shifted onto neighbouring phrases, and inconsistent admission of the
+          research's limits.
+        - Gaps: books (copyright), HBR articles paywalled, video and audio without
+          a transcript, no methodological critique; two digests are fragments of
+          sources (HBR essay 2002, introduction of the 2025 AI essay).
+        - Lessons:
+          - Before a digest, check that the fetched file is the full text.
+          - The judge does not flag a persona's exaggeration of its own story, so
+            read the answers by hand.
+          - With `--reuse-bare` the judge rescores the same bare answers with a
+            spread of 1–5 points, so compare with the noise in mind.
+          - Suppressing one tic in the card shifts the repetition onto
+            neighbouring phrases.
 - [x] Role card format — `.claude/skills/council/roles/<slug>.md` (kind,
       useful_for / not_for; purpose, how it thinks, style, in a council,
       does not). Next to the skill, not in `.claude/agents/`.
