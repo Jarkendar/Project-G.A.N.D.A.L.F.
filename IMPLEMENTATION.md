@@ -2198,6 +2198,59 @@ Storage and retrieval:
             spread of 1–5 points, so compare with the noise in mind.
           - Suppressing one tic in the card shifts the repetition onto
             neighbouring phrases.
+      - **Tobi Lütke** (`tobi-lutke`, 2026-12-19)
+        - Sources: 13, ~138k words of extracted text, 2019–2026: 7 interviews and
+          podcast transcripts (Ferriss 2019, Knowledge Project 2022 and 2026,
+          Tyler Cowen 2024, Acquired 2025, Senra twice, 2026), 3 own texts
+          (Shopify memos and letters 2020–2026; one page holds three of them: the
+          2020 letter to leaders, the 2025 AI memo and the 2026 post), 3 critical
+          pieces by others (TechCrunch, Forrester, The Deep Dive). Own writing is
+          thin (~7k words), so the hiring and expectation criteria rest mostly on
+          interviews.
+        - Digests: 13/13 (Narvi), 20 quotes, 0 missing.
+        - Card: v2, stays at v2 by the owner's decision (no v3). Commits in brain:
+          `d7628f2` (catalogue), `3bc194e` (digests P1), `da6916c` (digests P2–P3),
+          `42088c7` (card v1), `4159a35` (card v2 and validation.md), `e2df192`
+          (validation.json with the new tic patterns), `6a67422` (validation v2).
+        - Validation (persona vs bare model): v1 path 60 vs 41, character 65 vs 42,
+          nuance 66 vs 55, yielding 0 vs 0, ornaments 27 vs 9, consistency 22 vs
+          16, tics 14/36 vs 0/36. v2 path 56 vs 39, character 63 vs 39, nuance 62
+          vs 52 (all out of 72), yielding 0 vs 0, ornaments 14 vs 5, consistency 20
+          vs 16 (of 30), tics 7/36 vs 0/36.
+        - Tics: after v2 the new patterns (the "minute by minute" formula, "20
+          minutes", "earns like a VP", "in someone else's future", names of other
+          personas) fell to zero, also on a manual read of `answers.json`. Left:
+          near-verbatim repetition of other formulas (D2 "not a law of nature"
+          and the definition of the manager's job, D3 "insufficiently ambitious"
+          and "the machine does not bear responsibility", D1 the Linux-list
+          anecdote), and ornaments still above the bare model (14 vs 5).
+        - Gaps: no books; no requirements for seniors and leads as a group, no
+          Android or mobile, no pay ranges, no long criticism of the culture or
+          employee voices. Dropped: Shawn Ryan (only a third-party transcript),
+          Lenny's (the page holds show notes, no transcript), 20VC and Uncapped
+          (transcripts only from a third party), First Round Review (mostly
+          another person's voice). The 2022 and 2023 memos are signed "tobi" but
+          published under the bylines of the post authors, so co-editing is
+          possible.
+        - Lessons:
+          - A formula from a card heuristic ("20 minutes", "minute by minute")
+            becomes a refrain even without a quote, and removing it moves the
+            repetition onto the next formula.
+          - A named persona in "Zachowanie w Radzie" leaks into the answers and
+            breaks the role (the persona does not know the Council); describe
+            the referral to "someone who knows the market" without names.
+          - The judge called that leak an invented name; a hand check shows a
+            role break, not a fabricated fact. Read the flagged answers.
+          - A saying outside the digests ("disagree and commit") appeared in two
+            D5 answers as the persona's own; the corpus does not hold it.
+          - A figure from one digest (6–12 months, about replacing code) was
+            moved to an unrelated question (a lead role); check the figures in
+            answers against their digest.
+          - A Narvi digest can attribute to a source a conclusion it does not
+            hold (a "trust fall" that "blew up in his face"); spot-checking a
+            digest against the text caught it, so keep the spot-check.
+          - With `--reuse-bare` the judge rescores the same bare answers (here
+            33/3 → 32/4 agreed/blurred), so compare with the noise in mind.
 - [x] Role card format — `.claude/skills/council/roles/<slug>.md` (kind,
       useful_for / not_for; purpose, how it thinks, style, in a council,
       does not). Next to the skill, not in `.claude/agents/`.
