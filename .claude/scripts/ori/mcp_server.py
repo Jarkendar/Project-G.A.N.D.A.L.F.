@@ -36,7 +36,7 @@ GIT_TIMEOUT_S = 60
 # An optional date for a commit (a `daily` filed the next day): YYYY-MM-DD only,
 # never in the future, at most this many days back, at noon local time.
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-MAX_BACKDATE_DAYS = 7
+MAX_BACKDATE_DAYS = 31
 COMMIT_HOUR = 12
 
 server = MCPServer(
@@ -162,7 +162,7 @@ def commit(paths: list[str], message: str, date: str | None = None) -> str:
     `feat(councils): …`, `docs(core): …` — optionally followed by a blank line and
     a body; the Co-Authored-By trailer is added for you. `date` (optional,
     `YYYY-MM-DD`) dates the commit — author and committer — at noon of that day,
-    for a record filed the next day; not in the future, at most 7 days back. Left
+    for a record filed the next day; not in the future, at most 31 days back. Left
     out, the commit has the time it is made. Anything already staged by someone
     else, a branch other than main, a missing path or a path outside brain/ is
     refused and nothing is changed. If the push fails the commit stays local and
