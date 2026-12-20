@@ -58,7 +58,7 @@ need the paths, and list what `status` shows so the caller can choose.
 - A refusal from the tool is final: report its text verbatim and stop. Do not
   retry with other paths, a wider folder or a reworded message to get around
   it — only a message-format refusal may be fixed and tried once more. A
-  refused date (future, more than 7 days back, bad format) is final too: do
+  refused date (future, more than 31 days back, bad format) is final too: do
   not commit without it, or with another day.
 - brain/ on a branch other than main, changes already staged by someone else,
   a deletion among the paths: these are the owner's to sort out. Say what the
