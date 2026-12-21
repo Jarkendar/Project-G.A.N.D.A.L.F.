@@ -113,12 +113,12 @@ class CommitDate(unittest.TestCase):
         self.assertTrue(body.startswith(SUBJECT))
         self.assertIn("Co-Authored-By: Claude <noreply@anthropic.com>", body)
 
-    def test_seven_days_back_passes_eight_does_not(self):
-        self.assertIn("committed and pushed", self.commit(self.day(7), "a.md"))
+    def test_31_days_back_passes_32_does_not(self):
+        self.assertIn("committed and pushed", self.commit(self.day(31), "a.md"))
         before = self.head()
-        out = self.commit(self.day(8), "b.md")
+        out = self.commit(self.day(32), "b.md")
         self.assertIn("refused", out)
-        self.assertIn("7 days", out)
+        self.assertIn("31 days", out)
         self.assertEqual(self.head(), before)
 
     def test_today_uses_the_clock_not_noon(self):

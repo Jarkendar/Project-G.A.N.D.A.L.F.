@@ -2950,7 +2950,15 @@ Phases — each ends with a measurement from `token-usage.py`:
   **Known gaps:** brain/'s history is no longer in date order after such a
   commit; the push time stays real; the router has no way to pass a date
   outside Frodo's `daily`.
-  The same day the service stopped being a full session with the Telegram
+  **Ori's date limit raised to 31 days, 2026-12-20.** A `daily` for 12.12 and
+  one for 10.12 were refused by the 7-day limit (`MAX_BACKDATE_DAYS`) when
+  filed on 20.12. The limit is now 31 in `mcp_server.py`; `ori.md`,
+  `frodo.md`, the Ori README and the agent table of `dev.md` say the same,
+  and `test_commit_date.py` checks 31 passes and 32 is refused. **Not
+  tested:** a live Frodo -> Ori run (new definitions reach a new session
+  only). **Known gap:** the further back, the less brain/'s history is in
+  date order; a one-month typo in a date now passes.
+  On 2026-10-17 the service stopped being a full session with the Telegram
   channel (`cc-channel`): it now runs the router, `gandalf --no-sync --yolo
   --remote-control gandalf-router`, in tmux session `gandalf`. One session
   instead of two; a full session is `gandalf --full` by hand.
