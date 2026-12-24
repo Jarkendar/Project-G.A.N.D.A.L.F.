@@ -3401,8 +3401,10 @@ The owner's steps:
    mkdir -p ~/.config/gandalf && (umask 077; read -rs T && printf '%s\n' "$T" > ~/.config/gandalf/github.token)
    ```
 
-3. Check `gh auth status`. The existing login (probably what Aulë's `gh pr`
-   uses — not verified) stays untouched; the new token is separate.
+3. Check `gh auth status`. An existing login, if there is one, stays untouched;
+   the new token is separate. In Aulë's session of 2026-12-24 `gh pr create`
+   found no login, so his pull requests need one too — a matter apart from this
+   token.
 4. Aulë builds it (plan, then pull request).
 5. Merge and start a new session.
 
