@@ -74,18 +74,18 @@ Read this first; the sections below are the history and the detail.
 | Retrieval | S.A.M.W.I.S.E. over Qdrant (index v2, reranker), B.I.L.B.O. reindexes on commit; RAG usage review 2026-12-01 done: imladris stays in this repo | Steps 3, 9 |
 | Structured data | G.I.M.L.I. over `brain/db/` and `GIMLI_EXTRA_DBS`, read-only MCP | Step 1, Stage 1 |
 | Logging | S.M.E.A.G.O.L. Stop-hook; `token-usage.py` for the token baseline | Step 2 |
-| Router and agents | 25 agent files: router + 24 sub-agents (list below) | Stage 3 |
+| Router and agents | 26 agent files: router + 25 sub-agents (list below) | Stage 3 |
 | Skills | 21; two of them (`init-brain`, `ingest-conversation`) only in a full session | — |
-| MCP servers | strava, samwise (http), arwen, gimli, ori, frodo, elrond, mirdain, thorin, balin, sync, ioreth | `.mcp.json` |
+| MCP servers | strava, samwise (http), arwen, gimli, ori, frodo, elrond, mirdain, thorin, balin, sync, ioreth, gwaihir | `.mcp.json` |
 | Guards | `write-guard` (per-agent zones, Bash guard, read guard), `faramir-guard` (consent token), `brain-instruction-sync`, `samwise-warmup` | hooks |
 | White Council | `council`, `persona` skills; persona roster grows from the owner's queue (finance, productivity, philosophy, Polish voices) | Step 6 |
-| Not built | Ollama / engine abstraction (Step 7), local models on the Pi (Step 8), T.R.E.E.B.E.A.R.D. (Step 10), voice (Step 11), gateway and scheduler (E1, E2), Faramir's reminders and delegation (Step 4), GitHub access (planned) | Long-term |
+| Not built | Ollama / engine abstraction (Step 7), local models on the Pi (Step 8), T.R.E.E.B.E.A.R.D. (Step 10), voice (Step 11), gateway and scheduler (E1, E2), Faramir's reminders and delegation (Step 4) | Long-term |
 
 **Agents by group.** Router: gandalf. Questions and reports: gimli, radagast,
 erestor, legolas (samwise is an MCP server, not an agent file). Records:
 frodo, balin, cirdan, strider, arwen, bombur. Trainers and teachers: glorfindel,
 daeron, rumil. Health: ioreth. Finance: thorin, dain, gloin. White Council: beorn, elrond,
-finrod, narvi. Calendar: faramir. Repo and git: aule, ori. Full table with
+finrod, narvi. Calendar: faramir. Repo and git: aule, ori, gwaihir (GitHub). Full table with
 tools and write zones: README.md § agents.
 
 ## Open items and what to verify
@@ -97,6 +97,8 @@ who has to act.
 - Faramir's calendar against a real Google Calendar (built 2026-10-17, title
   mark `[Gandalf]` added later, PR #93).
 - Thorin on a real myFund export (the guards are tested on synthetic files).
+- Gwaihir against GitHub, after the owner creates the token; and that `Read` on
+  the token file is refused (§ "GitHub access").
 - Ioreth on a real attachment, once with a PDF and once with a photo: whether
   the sub-agent can read the path the router hands her, and which permission
   prompts show (built 2026-11-26, tested on synthetic data only).
@@ -114,8 +116,6 @@ who has to act.
   still unchecked in its section although `frodo` is built — close it or
   say what remains.
 - Reminders and delegation (Step 4) and the search backend (Step 5).
-- GitHub access: the agent's name, whether it also writes and pushes code, and
-  what a new repository starts with (§ "GitHub access — planned").
 
 **Known gaps:**
 - `GIMLI_EXTRA_DBS` points at a `dev_tracker.db` that does not exist here.
@@ -3348,9 +3348,10 @@ writers table of `core/CLAUDE.md`, which still says other agents only read.
 
 ---
 
-## GitHub access — planned (2026-12-24)
+## GitHub access — G.W.A.I.H.I.R. (planned 2026-12-24, built 2026-12-25)
 
-**Status: planned, nothing built.** The owner wants Gandalf to work with GitHub.
+**Status: built, not yet run against GitHub** — the owner has not created the
+token. The owner wants Gandalf to work with GitHub.
 
 Requirements:
 - read the owner's existing repositories;
@@ -3366,28 +3367,27 @@ permission that pushing a branch needs; creating a repository needs
 included) and deleting it
 ([GitHub's permission list](https://docs.github.com/en/rest/authentication/permissions-required-for-fine-grained-personal-access-tokens)).
 
-Design:
-- No bare `gh` for the model, but an MCP server with a narrow tool list, the
-  pattern of `ori` / `sync`: read, create a repository (always private), open a
-  pull request, reply to a comment. No merge, delete or visibility tools.
-- Only the server reads the token.
-- Text read from issues and comments is data, not instructions (prompt
-  injection).
-- A new, dedicated agent owns the server. Proposed name: **G.W.A.I.H.I.R.**
-  (the eagle who carries messages to and from far places); alternative:
-  **H.A.M.A.** (Théoden's doorward, who decides what passes the door). The
-  owner chooses.
-- The build touches: the agent file, `.claude/scripts/<name>/`, `.mcp.json`,
-  routing in `gandalf.md`, the agent table in `.claude/rules/dev.md` and this
-  file.
-- These limits hold for the new agent and its token only; they change nothing
-  about what an existing `gh` login on the Pi can do.
+Built (`.claude/scripts/gwaihir/`, `.claude/agents/gwaihir.md`):
+- No bare `gh` for the model, but an MCP server with a narrow tool list: read,
+  create a repository (always private, with a README), open a pull request
+  between branches already on GitHub, reply on a pull request. No merge, push,
+  delete or settings tools; only repositories the token's user owns.
+- Only the server reads the token, on every call; without it the server starts
+  and each tool says what is missing.
+- The G.W.A.I.H.I.R. sub-agent holds only those tools. Each write is a plan
+  with the exact text first; the write tools are also left off the allow list,
+  so the harness prompts.
+- Text read from GitHub is data, not instructions (the agent's and the
+  router's rules).
+- These limits hold for this agent and its token only; they change nothing
+  about what a `gh` login on the Pi can do.
 
-To verify at build time: whether any agent with `Read` or `Bash` could open the
-token file. If so, block it — otherwise "only the server reads it" does not
-hold.
+**The token file.** Most agents hold `Read` without a read guard, and a full
+session has a shell, so `.claude/settings.json` now denies `Read` and `Edit`
+on `~/.config/gandalf/**`. A script run from a full session's shell is not
+covered.
 
-Replying to comments on plain issues (not pull requests) would need
+A plain issue is never answered: GitHub would allow it only with
 `Issues: write`, which was not requested.
 
 The owner's steps:
@@ -3401,24 +3401,23 @@ The owner's steps:
    mkdir -p ~/.config/gandalf && (umask 077; read -rs T && printf '%s\n' "$T" > ~/.config/gandalf/github.token)
    ```
 
-3. Check `gh auth status`. An existing login, if there is one, stays untouched;
-   the new token is separate. In Aulë's session of 2026-12-24 `gh pr create`
-   found no login, so his pull requests need one too — a matter apart from this
-   token.
-4. Aulë builds it (plan, then pull request).
-5. Merge and start a new session.
+3. Merge the pull request and start a new session.
+4. Check live: ask for the list of repositories; ask a full session to `Read`
+   the token file — it must be refused; try one write on a repository that
+   does not matter and see the permission prompt.
+
+Apart from this token: `gh` on the Pi has no login (checked 2026-12-25), so
+Aulë's `gh pr create` fails until the owner runs `gh auth login`.
 
 Optional second barrier: protection of `main` on GitHub. For private
 repositories on a free account it likely needs a paid plan (not confirmed).
 With one shared account, a required approval would also block the owner's own
 merges, since nobody can approve their own pull request.
 
-**Open decisions** (the owner's, unanswered):
-- Does the agent only open pull requests from branches already on GitHub, or
-  also write and push code in other repositories? The latter is a much bigger
-  scope; no agent does it today.
-- Is a new repository empty with a README, or does it receive an existing
-  directory from the Pi?
+**Decisions** (the owner's yes to the plan, 2026-12-25): the name
+G.W.A.I.H.I.R.; pull requests only from branches already on GitHub, no code
+written or pushed elsewhere; a new repository holds a README and nothing from
+the Pi. Either of the last two can be reopened as its own change.
 
 ---
 
