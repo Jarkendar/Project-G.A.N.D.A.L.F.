@@ -3433,6 +3433,14 @@ the Pi. Either of the last two can be reopened as its own change.
 
 ---
 
+## Project kickoff (approved 2026-12-29, not started)
+
+From an approved MVP description to a new private repository, seeded with a
+contract and a team of agents that builds it on another computer. The plan, with
+what is left to confirm: [PROJECT-KICKOFF.md](PROJECT-KICKOFF.md).
+
+---
+
 ## Long-term (condensed)
 
 Steps 4–11 from the README roadmap, condensed for orientation. Detailed tasks will
