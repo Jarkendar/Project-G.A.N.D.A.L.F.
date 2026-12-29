@@ -97,8 +97,6 @@ who has to act.
 - Faramir's calendar against a real Google Calendar (built 2026-10-17, title
   mark `[Gandalf]` added later, PR #93).
 - Thorin on a real myFund export (the guards are tested on synthetic files).
-- Gwaihir's `ask` rules: that a write called by the sub-agent prompts in the
-  router session started with `--yolo` (§ "GitHub access").
 - Ioreth on a real attachment, once with a PDF and once with a photo: whether
   the sub-agent can read the path the router hands her, and which permission
   prompts show (built 2026-11-26, tested on synthetic data only).
@@ -3350,14 +3348,16 @@ writers table of `core/CLAUDE.md`, which still says other agents only read.
 
 ## GitHub access — G.W.A.I.H.I.R. (planned 2026-12-24, built 2026-12-25)
 
-**Status (2026-12-29): run against GitHub; pull request #119 open, not
-merged.** The owner wants Gandalf to work with GitHub. So far:
+**Status (2026-12-29): run against GitHub and merged (pull request #119);
+the live checks passed.** The owner wants Gandalf to work with GitHub. So far:
 - the token is created;
 - the list of repositories was checked (58);
 - Gwaihir opened #119;
 - `Read` on the token file was refused in a full session (the owner's test);
-- no permission prompt was confirmed when the pull request was opened, so the
-  `ask` rules below still need a live test.
+- in the router started with `--yolo`, the `gwaihir` sub-agent posted a
+  [comment on #107](https://github.com/Jarkendar/Project-G.A.N.D.A.L.F./pull/107#issuecomment-8195045745)
+  after the owner approved its exact text, and the owner confirmed that the
+  permission prompt appeared: the `ask` rules below work for a sub-agent.
 
 Requirements:
 - read the owner's existing repositories;
@@ -3401,8 +3401,7 @@ covered.
 A plain issue is never answered: GitHub would allow it only with
 `Issues: write`, which was not requested.
 
-The owner's steps (1 and 2 done; of 4, the repository list and the refused
-`Read` are done):
+The owner's steps (all done):
 1. Create a fine-grained personal access token. Repository access: "All
    repositories"; expiry: e.g. 90 days. Permissions: Metadata read, Contents
    read/write, Pull requests read/write, Issues read, Administration
