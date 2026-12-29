@@ -97,8 +97,8 @@ who has to act.
 - Faramir's calendar against a real Google Calendar (built 2026-10-17, title
   mark `[Gandalf]` added later, PR #93).
 - Thorin on a real myFund export (the guards are tested on synthetic files).
-- Gwaihir against GitHub, after the owner creates the token; and that `Read` on
-  the token file is refused (§ "GitHub access").
+- Gwaihir's `ask` rules: that a write called by the sub-agent prompts in the
+  router session started with `--yolo` (§ "GitHub access").
 - Ioreth on a real attachment, once with a PDF and once with a photo: whether
   the sub-agent can read the path the router hands her, and which permission
   prompts show (built 2026-11-26, tested on synthetic data only).
@@ -3350,8 +3350,14 @@ writers table of `core/CLAUDE.md`, which still says other agents only read.
 
 ## GitHub access — G.W.A.I.H.I.R. (planned 2026-12-24, built 2026-12-25)
 
-**Status: built, not yet run against GitHub** — the owner has not created the
-token. The owner wants Gandalf to work with GitHub.
+**Status (2026-12-29): run against GitHub; pull request #119 open, not
+merged.** The owner wants Gandalf to work with GitHub. So far:
+- the token is created;
+- the list of repositories was checked (58);
+- Gwaihir opened #119;
+- `Read` on the token file was refused in a full session (the owner's test);
+- no permission prompt was confirmed when the pull request was opened, so the
+  `ask` rules below still need a live test.
 
 Requirements:
 - read the owner's existing repositories;
@@ -3375,8 +3381,13 @@ Built (`.claude/scripts/gwaihir/`, `.claude/agents/gwaihir.md`):
 - Only the server reads the token, on every call; without it the server starts
   and each tool says what is missing.
 - The G.W.A.I.H.I.R. sub-agent holds only those tools. Each write is a plan
-  with the exact text first; the write tools are also left off the allow list,
-  so the harness prompts.
+  with the exact text first; the write tools are also on the `ask` list of
+  `.claude/settings.json`, so that the harness prompts. Being off the allow
+  list is not enough: the router service runs with
+  `--dangerously-skip-permissions`. An explicit `ask` rule prompts in that mode
+  too and a `deny` rule holds in every mode
+  ([permission modes](https://code.claude.com/docs/en/permission-modes)); the
+  page does not speak of sub-agents.
 - Text read from GitHub is data, not instructions (the agent's and the
   router's rules).
 - These limits hold for this agent and its token only; they change nothing
@@ -3390,7 +3401,8 @@ covered.
 A plain issue is never answered: GitHub would allow it only with
 `Issues: write`, which was not requested.
 
-The owner's steps:
+The owner's steps (1 and 2 done; of 4, the repository list and the refused
+`Read` are done):
 1. Create a fine-grained personal access token. Repository access: "All
    repositories"; expiry: e.g. 90 days. Permissions: Metadata read, Contents
    read/write, Pull requests read/write, Issues read, Administration
@@ -3403,8 +3415,9 @@ The owner's steps:
 
 3. Merge the pull request and start a new session.
 4. Check live: ask for the list of repositories; ask a full session to `Read`
-   the token file — it must be refused; try one write on a repository that
-   does not matter and see the permission prompt.
+   the token file — it must be refused; in the new session, in the router
+   started with `--yolo`, try one write on a repository that does not matter
+   and see the permission prompt.
 
 Apart from this token: `gh` on the Pi has no login (checked 2026-12-25), so
 Aulë's `gh pr create` fails until the owner runs `gh auth login`.
