@@ -15,8 +15,12 @@ server's venv and needs nothing beyond the MCP SDK.
 | `create_pull_request` | between two branches already on GitHub |
 | `reply_to_pr_comment` | on a pull request only, never on a plain issue |
 
-The three write tools are not on the allow list of `.claude/settings.json`, so
-each call asks the owner for permission (unless the session skips prompts).
+The three write tools are on the `ask` list of `.claude/settings.json`. Leaving
+them off the allow list is not enough: the router service runs with
+`--dangerously-skip-permissions`. Claude Code's
+[permission modes](https://code.claude.com/docs/en/permission-modes) page says
+an explicit `ask` rule prompts in that mode too; it does not speak of
+sub-agents, and this has not been checked live for Gwaihir's calls.
 
 ## Limits, and where they come from
 
