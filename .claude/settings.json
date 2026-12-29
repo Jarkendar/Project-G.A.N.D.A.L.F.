@@ -84,7 +84,24 @@
       "mcp__sync__pull",
       "mcp__sync__status",
       "mcp__sync__log",
-      "mcp__sync__checkout_main"
+      "mcp__sync__checkout_main",
+      "mcp__gwaihir__list_repos",
+      "mcp__gwaihir__get_repo",
+      "mcp__gwaihir__list_branches",
+      "mcp__gwaihir__read_path",
+      "mcp__gwaihir__list_issues",
+      "mcp__gwaihir__get_issue",
+      "mcp__gwaihir__list_pull_requests",
+      "mcp__gwaihir__get_pull_request"
+    ],
+    "ask": [
+      "mcp__gwaihir__create_repository",
+      "mcp__gwaihir__create_pull_request",
+      "mcp__gwaihir__reply_to_pr_comment"
+    ],
+    "deny": [
+      "Read(~/.config/gandalf/**)",
+      "Edit(~/.config/gandalf/**)"
     ]
   }
 }

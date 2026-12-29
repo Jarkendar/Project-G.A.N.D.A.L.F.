@@ -80,6 +80,13 @@
         "-c",
         "exec .claude/scripts/gimli/.venv/bin/python .claude/scripts/ioreth/mcp_server.py"
       ]
+    },
+    "gwaihir": {
+      "command": "bash",
+      "args": [
+        "-c",
+        "exec .claude/scripts/gimli/.venv/bin/python .claude/scripts/gwaihir/mcp_server.py"
+      ]
     }
   }
 }
