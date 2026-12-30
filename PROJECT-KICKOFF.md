@@ -1,13 +1,14 @@
 # Project kickoff — from an MVP description to a building team
 
-**Status: plan v4 approved by the owner on 2026-12-29. Not started** — nothing
-below exists yet.
+**Status: plan v4 approved by the owner on 2026-12-29, built on 2026-12-30;
+nothing run live.** What was chosen where the plan was silent:
+IMPLEMENTATION.md § "Project kickoff".
 
 **How to use this file.** It is self-contained: a fresh session and a fresh
 A.U.L.E. can work from it without the planning conversation. Implement it on
 branch `feat/project-kickoff`, off an up-to-date `main`, in the four commits of
-§ 9. The approval covers §§ 1–10; anything outside them needs a new plan. Items
-in § 11 are still to be confirmed with the owner.
+§ 9. The approval covers §§ 1–10; anything outside them needs a new plan. The
+item of § 11 is settled.
 
 ## 1. Goal and flow
 
@@ -201,11 +202,9 @@ owner's computer. In the pilot, interrupt a session on purpose once.
 - **Sandbox** — introduce or test after a successful pilot.
 - Docker, issues as input, analysis of the journals.
 
-## 11. To confirm with the owner before implementing
+## 11. Confirmed with the owner
 
-- **The `builder` user: required or optional for the pilot?** v4 recommends it
-  and was approved as a whole; before that the owner had raised that it might be
-  more than the pilot needs.
+- **The `builder` user is required for the pilot** (2026-12-30).
 
 ## Implementation notes
 
