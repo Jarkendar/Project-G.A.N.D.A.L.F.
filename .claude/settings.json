@@ -92,12 +92,14 @@
       "mcp__gwaihir__list_issues",
       "mcp__gwaihir__get_issue",
       "mcp__gwaihir__list_pull_requests",
-      "mcp__gwaihir__get_pull_request"
+      "mcp__gwaihir__get_pull_request",
+      "mcp__gwaihir__preview_seed"
     ],
     "ask": [
       "mcp__gwaihir__create_repository",
       "mcp__gwaihir__create_pull_request",
-      "mcp__gwaihir__reply_to_pr_comment"
+      "mcp__gwaihir__reply_to_pr_comment",
+      "mcp__gwaihir__push_seed"
     ],
     "deny": [
       "Read(~/.config/gandalf/**)",
