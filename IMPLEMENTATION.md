@@ -3429,7 +3429,47 @@ merges, since nobody can approve their own pull request.
 **Decisions** (the owner's yes to the plan, 2026-12-25): the name
 G.W.A.I.H.I.R.; pull requests only from branches already on GitHub, no code
 written or pushed elsewhere; a new repository holds a README and nothing from
-the Pi. Either of the last two can be reopened as its own change.
+the Pi. Either of the last two can be reopened as its own change. (Both
+reopened for a new project repository — see "Project kickoff" below.)
+
+---
+
+## Project kickoff (approved 2026-12-29, built 2026-12-30)
+
+**Status: built and tested offline; nothing run live.** From an approved MVP
+description to a new private repository, seeded with a contract and a team of
+agents that builds it on another computer. The plan:
+[PROJECT-KICKOFF.md](PROJECT-KICKOFF.md).
+
+Built:
+- `templates/execution/` — agents `lead`, `implementer`, `tester`, `reviewer`,
+  `scribe`; team rules and limits; settings, guard hook, pre-push hook;
+  `start.sh`, `doctor.sh`, `board.py`; the `builder` user's setup (required for
+  the pilot, the owner's decision of 2026-12-30).
+- Gwaihir: `preview_seed` (allowed) and `push_seed` (asks).
+- Círdan: task `start-projektu`; Gandalf: the route to him and then Gwaihir.
+
+Choices the plan left open:
+- The seeded settings allow Bash and file edits, narrowed by `deny`, `ask` and
+  the hooks, so that the coordinator can build and merge on its own.
+- `doctor.sh` compares the protective files with the seed commit (the one that
+  added `.claude/settings.json`; the repository's very first commit holds only
+  the README). `team/limits.json` is left out, so the owner can tune it.
+- The pre-push hook finds a task merge by its subject, `merge(T<n>): …`, and
+  refuses other merge commits on `main`. A fast-forward of code onto `main` is
+  not seen; `start.sh` sets `merge.ff false`.
+
+Two decisions of 2026-12-25 (GitHub access, below) are reversed for new project
+repositories only: such a repository gets more than a README, and code (the
+template) is pushed there from the Pi.
+
+To check live: `push_seed` against GitHub (after the merge — it reads the
+template from `main`), Círdan's write into `/tmp/gandalf-kickoff/`, the hooks
+and permission rules in the new repository, resume (interrupt a pilot session
+on purpose once), the `builder` user.
+
+Deferred to later projects: protection of `main` (needs GitHub Pro), a sandbox,
+Docker, issues as input, analysis of the journals.
 
 ---
 

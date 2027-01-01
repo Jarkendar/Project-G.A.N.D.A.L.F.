@@ -1,0 +1,5 @@
+{
+  "tasks_at_a_time": 1,
+  "rounds_on_same_problem": 3,
+  "rounds_per_task": 10
+}

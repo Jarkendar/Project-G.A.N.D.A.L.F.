@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+# The second guard, run by git before a push (`core.hooksPath=githooks`, set by
+# scripts/start.sh). Refuses a forced push of any branch, the deletion of
+# `main`, and a task merge on `main` without the scribe's entry.
+
+import re
+import subprocess
+import sys
+
+ZERO = "0" * 40
+MERGE_RE = re.compile(r"^merge\((T\d+)\): ")
+JOURNAL = "execution/journal/journal.md"
+
+
+def git(*args):
+    return subprocess.run(["git", *args], capture_output=True, text=True)
+
+
+def refuse(reason):
+    print(f"pre-push: {reason}", file=sys.stderr)
+    sys.exit(1)
+
+
+def check_merges(remote_sha, local_sha):
+    span = local_sha if remote_sha == ZERO else f"{remote_sha}..{local_sha}"
+    log = git("log", "--first-parent", "--merges", "--format=%s", span)
+    if log.returncode:
+        refuse("cannot list the commits to push")
+    journal = git("show", f"{local_sha}:{JOURNAL}").stdout
+    for subject in log.stdout.splitlines():
+        match = MERGE_RE.match(subject)
+        if not match:
+            refuse(f"a merge on main is written `merge(T<n>): <title>`, not '{subject}'")
+        task = match.group(1)
+        if not re.search(rf"^## \d{{4}}-\d{{2}}-\d{{2}} {task} (problem|smooth)\b", journal, re.M):
+            refuse(f"{task} is merged without an entry in {JOURNAL}")
+
+
+def main():
+    for line in sys.stdin:
+        if not line.strip():
+            continue
+        _, local_sha, remote_ref, remote_sha = line.split()
+        if local_sha == ZERO:
+            if remote_ref == "refs/heads/main":
+                refuse("main is not deleted")
+            continue
+        if remote_sha != ZERO and git("merge-base", "--is-ancestor", remote_sha, local_sha).returncode:
+            refuse(f"{remote_ref}: not a fast-forward — no forced push (fetch first)")
+        if remote_ref == "refs/heads/main":
+            check_merges(remote_sha, local_sha)
+
+
+if __name__ == "__main__":
+    main()

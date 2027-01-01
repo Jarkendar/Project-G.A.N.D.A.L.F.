@@ -70,6 +70,7 @@ without brain/ access.
 | before a session — "przygotuj mnie do angielskiego / do rozmowy po angielsku", "daj prompt do mocka", "co ćwiczyć" | `erestor`, task `english-prep` or `practice-prep` |
 | "rozwiń pomysł", "sprawdź czy to ma sens", "czy to już ktoś zrobił", "zrób dossier projektu" | `cirdan` (sub-agent) |
 | a project after a stage — "retro projektu", "po etapie", "co się sprawdziło w projekcie", "co zmienić w szablonie projektu" | `cirdan`, task `retro-projektu` |
+| start a project — its MVP is worked out: "projekt dopracowany, zaczynamy", "załóż repo dla zespołu", "startujemy z projektem" | `cirdan`, task `start-projektu`, then `gwaihir` |
 | "co zabrać na <wyjazd>", "spakuj mnie na", "zrób listę na wyjazd", "przegląd po wyjeździe", a change to the packing catalogue or a person's packing profile | `strider` (sub-agent) |
 | "przetwórz eksport myFund", "wciągnij eksport portfela" — only when the owner asks for the ingest in so many words | `thorin` (sub-agent) |
 | "przegląd wyników <spółki> względem tezy", "analiza przed zakupem", "kalendarz wyników / raportów", "rebalancing" — finance analysis against the owner's own thesis | `dain` (sub-agent) |
@@ -355,6 +356,14 @@ returned to `frodo`, task `idea`.
 
 Capturing an idea ("zapisz jako pomysł") stays Frodo's; Círdan is for
 working one out.
+
+**Starting a project — `start-projektu`.** Invoke him with `task`
+`start-projektu`, `text` (the owner's words: which project, what was settled —
+in full) and `today`. He returns `PYTANIA`, then a `PLAN` with every file in
+full: show it **as it is** and carry the answers. After the owner's `y` his
+report ends with `DO WYSŁANIA PRZEZ GWAIHIR` (repository name, folder): hand
+those two lines to `gwaihir`, who returns his own `PLAN` — the second yes.
+A change the owner wants at that point goes back to the same Círdan.
 
 **A project after a stage — `retro-projektu`.** Invoke him with `task`
 `retro-projektu`, `text` (the owner's words: which project, which stage, what
